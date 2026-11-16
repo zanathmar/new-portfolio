@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '../../components/Footer';
+import Tilt from '../../components/Tilt';
 
 export const metadata = {
   title: 'About — Zanathmar',
@@ -132,21 +133,22 @@ export default function AboutPage() {
         </p>
         <div className="grid grid-cols-3 gap-4 tablet:gap-6 max-w-2xl">
           {childhoodPhotos.map((photo) => (
-            <div
-              key={photo.src}
-              className={`group relative border-2 border-primary-black rounded-2xl overflow-hidden bg-white shadow-[0px_4px_0px_0px_rgba(0,0,0,1)] transition-transform duration-300 hover:rotate-0 hover:scale-105 ${photo.rotate}`}
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={300}
-                height={375}
-                className="w-full h-auto aspect-[4/5] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <p className="font-jakarta text-white text-[9px] tablet:text-[11px]">{photo.caption}</p>
+            <Tilt key={photo.src} max={6}>
+              <div
+                className={`group relative border-2 border-primary-black rounded-2xl overflow-hidden bg-white shadow-[0px_4px_0px_0px_rgba(0,0,0,1)] transition-transform duration-300 hover:rotate-0 hover:scale-105 ${photo.rotate}`}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={300}
+                  height={375}
+                  className="w-full h-auto aspect-[4/5] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <p className="font-jakarta text-white text-[9px] tablet:text-[11px]">{photo.caption}</p>
+                </div>
               </div>
-            </div>
+            </Tilt>
           ))}
         </div>
       </section>
@@ -186,21 +188,20 @@ export default function AboutPage() {
         </div>
         <div className="grid grid-cols-2 tablet:grid-cols-3 gap-4 tablet:gap-6">
           {travelPhotos.map((photo) => (
-            <div
-              key={photo.src}
-              className="group relative border-2 border-white/60 rounded-2xl overflow-hidden bg-white/5"
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={400}
-                height={500}
-                className="w-full h-auto aspect-[4/5] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-black/80 px-2 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <p className="font-jakarta text-white text-[9px] tablet:text-[11px]">{photo.caption}</p>
+            <Tilt key={photo.src} max={6}>
+              <div className="group relative border-2 border-white/60 rounded-2xl overflow-hidden bg-white/5">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={400}
+                  height={500}
+                  className="w-full h-auto aspect-[4/5] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-black/80 px-2 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <p className="font-jakarta text-white text-[9px] tablet:text-[11px]">{photo.caption}</p>
+                </div>
               </div>
-            </div>
+            </Tilt>
           ))}
         </div>
       </section>
@@ -215,24 +216,23 @@ export default function AboutPage() {
         </h2>
         <div className="grid tablet:grid-cols-3 gap-4 tablet:gap-6">
           {offDuty.map((item) => (
-            <div
-              key={item.title}
-              className="group border-2 border-primary-black rounded-2xl overflow-hidden bg-white shadow-[0px_5px_0px_0px_rgba(0,0,0,1)]"
-            >
-              <div className="relative">
-                <Image
-                  src={item.src}
-                  alt={item.title}
-                  width={400}
-                  height={280}
-                  className="w-full h-auto aspect-[3/2] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
-                />
+            <Tilt key={item.title} max={5}>
+              <div className="group border-2 border-primary-black rounded-2xl overflow-hidden bg-white shadow-[0px_5px_0px_0px_rgba(0,0,0,1)]">
+                <div className="relative">
+                  <Image
+                    src={item.src}
+                    alt={item.title}
+                    width={400}
+                    height={280}
+                    className="w-full h-auto aspect-[3/2] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+                  />
+                </div>
+                <div className="p-5">
+                  <p className="font-serif text-lg tablet:text-xl font-bold mb-2">{item.title}</p>
+                  <p className="font-jakarta text-xs tablet:text-sm leading-relaxed">{item.text}</p>
+                </div>
               </div>
-              <div className="p-5">
-                <p className="font-serif text-lg tablet:text-xl font-bold mb-2">{item.title}</p>
-                <p className="font-jakarta text-xs tablet:text-sm leading-relaxed">{item.text}</p>
-              </div>
-            </div>
+            </Tilt>
           ))}
         </div>
       </section>

@@ -2,8 +2,8 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import FooterQuote from './FooterQuote';
+import HalftoneFooter from './HalftoneFooter';
 
 const Arrow = () => (
   <svg
@@ -109,16 +109,7 @@ const Footer = () => {
       <div className="mt-10"></div>
     </div>
 
-    <picture className="relative z-0 block -mt-10 sm:-mt-16 lg:-mt-24">
-      <source media="(max-width: 767px)" srcSet="/assets/images/footer_mobile.png" />
-      <Image
-        src="/assets/images/halftone_footer.png"
-        alt="footer"
-        width={2493}
-        height={1080}
-        className="h-auto w-full"
-      />
-    </picture>
+    <HalftoneFooter />
   </footer>
   );
 };

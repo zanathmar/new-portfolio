@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Github } from 'lucide-react';
+import Tilt from './Tilt';
 
 export interface ProjectItem {
   title: string;
@@ -113,12 +114,16 @@ const Projects = () => {
 
         <div className="hidden tablet:grid tablet:grid-cols-3 gap-6" style={slideStyle}>
           {desktopCards.map(({ project, originalIndex }) => (
-            <ProjectCard key={`${originalIndex}-${startIndex}`} project={project} index={originalIndex} />
+            <Tilt key={`${originalIndex}-${startIndex}`} max={5} scale={1.015}>
+              <ProjectCard project={project} index={originalIndex} />
+            </Tilt>
           ))}
         </div>
 
         <div className="tablet:hidden" style={slideStyle}>
-          <ProjectCard project={projects[startIndex]} index={startIndex} />
+          <Tilt max={5} scale={1.015}>
+            <ProjectCard project={projects[startIndex]} index={startIndex} />
+          </Tilt>
         </div>
 
         <div className="flex items-center justify-center gap-5 mt-12">
