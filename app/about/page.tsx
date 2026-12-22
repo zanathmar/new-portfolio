@@ -75,6 +75,7 @@ export default function AboutPage() {
       <section className="relative px-4 pt-14 pb-10 tablet:px-6 tablet:pt-20 tablet:pb-16 desktop:px-20 desktop:pt-28 desktop:pb-20 overflow-hidden">
         <Link
           href="/"
+          aria-label="Back to portfolio"
           className="font-jakarta text-xs tablet:text-sm inline-flex items-center gap-1.5 mb-8 tablet:mb-10 border-2 border-primary-black rounded-xl px-3 py-1.5 hover:bg-primary-black hover:text-white transition-colors"
         >
           &larr;

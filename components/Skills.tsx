@@ -132,6 +132,9 @@ const Skills = () => {
           lg:h-[600px]
         "
       >
+        <ul className="sr-only">
+          {skills.map((skill) => <li key={skill.text}>{skill.text} — {skill.description}</li>)}
+        </ul>
         {config && (
           <CircularGallery
             items={skills}

@@ -37,7 +37,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => (
           className="object-cover"
           onError={(e) => { (e.currentTarget as HTMLElement).style.display = 'none'; }}
         />
-        <div className="absolute top-3 left-3 bg-white/15 backdrop-blur-md border border-white/25 rounded-full px-3 py-1">
+        <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md border border-white/25 rounded-full px-3 py-1">
           <span className="text-white font-mono text-xs font-semibold tracking-widest uppercase">
             Project {String(index + 1).padStart(2, '0')}
           </span>
@@ -46,13 +46,13 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => (
     </div>
     <div className="flex flex-col gap-3 p-5 flex-1 min-h-0">
       <h3 className="font-black text-lg leading-tight tracking-tight">{project.title}</h3>
-      <p className="text-gray-500 text-sm leading-relaxed flex-1 overflow-hidden">{project.description}</p>
+      <p className="text-gray-600 text-sm leading-relaxed flex-1 overflow-hidden">{project.description}</p>
       <div className="flex flex-wrap gap-2">
         {project.tech.map((tech) => (
           <span key={tech} className="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-full hover:bg-black hover:text-white transition-all duration-200">{tech}</span>
         ))}
       </div>
-      <a href={project.github} target="_blank" rel="noopener noreferrer"
+      <a href={project.github} aria-label={`View source for ${project.title}`} target="_blank" rel="noopener noreferrer"
         className="inline-flex items-center justify-center gap-2 w-full py-3 border-2 border-black rounded-2xl text-black text-sm font-semibold shadow-[0px_5px_0px_0px_rgba(0,0,0,1)] hover:shadow-[0px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[3px] transition-all duration-200">
         <Github size={16} />
         View Source
@@ -73,6 +73,10 @@ const Projects = () => {
   });
 
   const navigate = (newIndex: number, dir: 'left' | 'right') => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setStartIndex(((newIndex % n) + n) % n);
+      return;
+    }
     setDirection(dir);
     setVisible(false);
     setTimeout(() => {
@@ -128,13 +132,22 @@ const Projects = () => {
           </Tilt>
         </div>
 
-        <div className="flex items-center justify-center gap-2 sm:gap-5 mt-12">
+        <div className="flex items-center justify-center gap-1 sm:gap-5 mt-12">
           <button onClick={prev} className="section-nav-button">
             <ChevronLeft size={18} /> Prev
           </button>
-          <div className="flex items-center gap-2">
-            {projects.map((_, i) => (
-              <button key={i} onClick={() => goTo(i)} className={`rounded-full transition-all duration-300 ${i === startIndex ? 'w-8 h-3 bg-black' : 'w-3 h-3 bg-gray-300 hover:bg-gray-500'}`} />
+          <div className="flex items-center">
+            {projects.map((project, i) => (
+              <button
+                key={project.title}
+                type="button"
+                aria-label={`Show ${project.title}`}
+                aria-current={i === startIndex ? 'true' : undefined}
+                onClick={() => goTo(i)}
+                className="grid h-8 min-w-6 place-items-center rounded-full"
+              >
+                <span className={`h-3 rounded-full transition-all duration-300 ${i === startIndex ? 'w-8 bg-black' : 'w-3 bg-gray-500'}`} />
+              </button>
             ))}
           </div>
           <button onClick={next} className="section-nav-button">

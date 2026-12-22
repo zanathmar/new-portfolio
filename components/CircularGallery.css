@@ -3,7 +3,7 @@
   height: 100%;
   position: relative;
   overflow: hidden;
-  outline: none;
+  outline-offset: -4px;
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;

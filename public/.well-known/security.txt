@@ -1,0 +1,4 @@
+Contact: mailto:izzanathmar.m@gmail.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en, id
+Canonical: https://zanathmar.space/.well-known/security.txt

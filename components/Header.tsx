@@ -8,6 +8,7 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -67,6 +68,8 @@ const Header = () => {
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="lg:hidden flex-shrink-0 p-2.5 rounded-full border-2 border-black transition-all duration-300 hover:bg-black hover:text-white"
               aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
             >
               <div className="relative flex items-center justify-center w-5 h-4">
                 <span
@@ -91,6 +94,8 @@ const Header = () => {
 
         {/* Mobile Menu */}
         <div
+          id="mobile-menu"
+          inert={!isMenuOpen}
           className={`lg:hidden grid transition-all duration-500 ease-in-out ${
             isMenuOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
           }`}

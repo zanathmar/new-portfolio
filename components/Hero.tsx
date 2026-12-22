@@ -38,6 +38,7 @@ const Hero = () => {
   const imageRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const interval = setInterval(() => {
       setIsAnimating(true);
       setTimeout(() => {
@@ -49,6 +50,7 @@ const Hero = () => {
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let frame = 0;
 
     const tick = () => {
@@ -89,9 +91,10 @@ const Hero = () => {
 
       {/* mobile layout: text above, image big in the middle, text below */}
       <div className="min-[768px]:hidden flex flex-col items-center">
-        <h1 className="font-serif text-[15vw] font-bold leading-[0.95] text-center text-black select-none">
+        <h1 className="sr-only">Software Developer</h1>
+        <p aria-hidden="true" className="font-serif text-[15vw] font-bold leading-[0.95] text-center text-black select-none">
           Software
-        </h1>
+        </p>
 
         <TransitionLink
           href="/about"
@@ -113,9 +116,9 @@ const Hero = () => {
           </div>
         </TransitionLink>
 
-        <h1 className="font-serif text-[15vw] font-bold leading-[0.95] text-center text-black select-none">
+        <p aria-hidden="true" className="font-serif text-[15vw] font-bold leading-[0.95] text-center text-black select-none">
           Developer
-        </h1>
+        </p>
       </div>
 
       {/* tablet/desktop: original overlapping parallax layout */}

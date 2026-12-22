@@ -146,8 +146,10 @@ const Contact = () => {
                 onChange={handleInputChange}
                 placeholder="Your name"
                 autoComplete="name"
+                minLength={2}
+                maxLength={100}
                 required
-                className="w-full border-2 border-primary-black rounded-xl px-4 py-3.5 text-p2 bg-white focus:border-primary-black focus:outline-none transition-all shadow-[0px_3px_0px_0px_rgba(0,0,0,1)]"
+                className="w-full border-2 border-primary-black rounded-xl px-4 py-3.5 text-p2 bg-white focus:border-primary-black transition-all shadow-[0px_3px_0px_0px_rgba(0,0,0,1)]"
               />
             </div>
 
@@ -166,8 +168,9 @@ const Contact = () => {
                 onChange={handleInputChange}
                 placeholder="you@domain.com"
                 autoComplete="email"
+                maxLength={254}
                 required
-                className="w-full border-2 border-primary-black rounded-xl px-4 py-3.5 text-p2 bg-white focus:border-primary-black focus:outline-none transition-all shadow-[0px_3px_0px_0px_rgba(0,0,0,1)]"
+                className="w-full border-2 border-primary-black rounded-xl px-4 py-3.5 text-p2 bg-white focus:border-primary-black transition-all shadow-[0px_3px_0px_0px_rgba(0,0,0,1)]"
               />
             </div>
 
@@ -186,8 +189,10 @@ const Contact = () => {
                 onChange={handleInputChange}
                 placeholder="How can I help you?"
                 rows={5}
+                minLength={5}
+                maxLength={5000}
                 required
-                className="w-full border-2 border-primary-black rounded-xl px-4 py-3.5 text-p2 bg-white focus:border-primary-black focus:outline-none transition-all resize-vertical shadow-[0px_3px_0px_0px_rgba(0,0,0,1)]"
+                className="w-full border-2 border-primary-black rounded-xl px-4 py-3.5 text-p2 bg-white focus:border-primary-black transition-all resize-vertical shadow-[0px_3px_0px_0px_rgba(0,0,0,1)]"
               />
             </div>
 
@@ -257,21 +262,21 @@ const Contact = () => {
 
         {/* Right Info Column */}
         <div className="w-full desktop:w-1/2 desktop:pl-12">
-          <h1 className="text-4xl md:text-5xl desktop:text-6xl font-bold mb-6 leading-tight">
+          <h2 className="text-4xl md:text-5xl desktop:text-6xl font-bold mb-6 leading-tight">
             Let&apos;s{' '}
             <span className="inline-block border-4 border-black px-3 py-1 bg-white relative">
               talk
               <span className="absolute inset-0 border-4 border-black translate-x-2 translate-y-2 bg-white -z-10"></span>
             </span>{' '}
             for Something special
-          </h1>
+          </h2>
           <p className="text-lg text-gray-600 mb-8 leading-relaxed">
             I seek to push the limits of creativity to create high-engaging,
             user-friendly, and memorable interactive experiences.
           </p>
 
           <div className="space-y-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-gray-500">
+            <p className="text-xs font-bold uppercase tracking-widest text-gray-600">
               Direct Contact
             </p>
 

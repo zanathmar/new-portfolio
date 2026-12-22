@@ -23,12 +23,15 @@ export default function Home() {
           transition: 'opacity 0.5s ease 0.1s',
         }}
       >
+        <a className="skip-link" href="#main">Skip to content</a>
         <Header />
-        <Hero />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
+        <main id="main" tabIndex={-1}>
+          <Hero />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Contact />
+        </main>
         <Footer />
       </div>
     </>

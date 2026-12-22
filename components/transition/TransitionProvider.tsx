@@ -31,10 +31,14 @@ const TransitionProvider = ({ children }: { children: React.ReactNode }) => {
   const navigate = useCallback(
     (href: string) => {
       if (phase !== 'idle') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        router.push(href);
+        return;
+      }
       pendingHrefRef.current = href;
       setPhase('covering');
     },
-    [phase],
+    [phase, router],
   );
 
   useEffect(() => {

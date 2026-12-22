@@ -64,7 +64,7 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col gap-4">
-          <h3 className="text-sm font-bold text-black">Directory</h3>
+          <h2 className="text-sm font-bold text-black">Directory</h2>
           <ul className="flex flex-col gap-3 text-sm">
             {companyLinks.map((item) => (
               <li key={item.label}>
@@ -83,7 +83,7 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col gap-4">
-          <h3 className="text-sm font-bold text-black">Socials</h3>
+          <h2 className="text-sm font-bold text-black">Socials</h2>
           <ul className="flex flex-col gap-3 text-sm">
             {socialLinks.map((item) => (
               <li key={item.label}>
@@ -102,7 +102,7 @@ const Footer = () => {
         </div>
 
         <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
-          <h3 className="text-sm font-bold text-black">Words I build by</h3>
+          <h2 className="text-sm font-bold text-black">Words I build by</h2>
           <FooterQuote />
         </div>
       </div>
