@@ -1,3 +1,5 @@
+import colors from 'tailwindcss/colors';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -12,14 +14,8 @@ export default {
           neutral: '#404040',
           white: '#ffffff'
         },
-        zinc: {
-          100: '#f4f4f5',
-          200: '#e4e4e7',
-          300: '#d4d4d8',
-          500: '#71717a',
-          800: '#27272a'
-        },
-        error: '#ef4444'
+        gray: colors.neutral,
+        zinc: colors.neutral,
       },
       fontFamily: {
         'jakarta': ['Plus Jakarta Sans', 'sans-serif'],

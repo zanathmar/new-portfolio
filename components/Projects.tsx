@@ -26,13 +26,14 @@ interface ProjectCardProps {
 }
 
 const ProjectCard = ({ project, index }: ProjectCardProps) => (
-  <div className="flex flex-col rounded-3xl border-2 border-primary-black shadow-[0px_5px_0px_0px_rgba(0,0,0,1)] bg-white" style={{ aspectRatio: '4/5' }}>
+  <div className="flex flex-col rounded-3xl border-2 border-primary-black shadow-[0px_5px_0px_0px_rgba(0,0,0,1)] bg-white desktop:aspect-[4/5]">
     <div className="w-full flex-shrink-0 p-3 pb-0">
       <div className="relative w-full overflow-hidden rounded-2xl" style={{ aspectRatio: '16/9' }}>
         <Image
           src={project.image}
           alt={project.title}
           fill
+          sizes="(min-width: 1344px) 390px, (min-width: 768px) 30vw, 95vw"
           className="object-cover"
           onError={(e) => { (e.currentTarget as HTMLElement).style.display = 'none'; }}
         />
@@ -92,6 +93,7 @@ const Projects = () => {
 
   return (
     <section id="projects" className="min-h-screen
+        overflow-x-clip
         bg-[#f4f4f4]
         rounded-t-[50px]
         sm:rounded-t-[70px]
@@ -99,11 +101,11 @@ const Projects = () => {
         flex-col
         items-center
         justify-center
-        px-0
+        px-4
         py-16
         sm:px-6
         lg:px-8 ">
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-5xl desktop:text-7xl font-light tracking-tight mb-6">
             Featured{' '}
@@ -126,8 +128,8 @@ const Projects = () => {
           </Tilt>
         </div>
 
-        <div className="flex items-center justify-center gap-5 mt-12">
-          <button onClick={prev} className="flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-black text-sm font-semibold shadow-[0px_5px_0px_0px_rgba(0,0,0,1)] hover:shadow-[0px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[3px] transition-all duration-200">
+        <div className="flex items-center justify-center gap-2 sm:gap-5 mt-12">
+          <button onClick={prev} className="section-nav-button">
             <ChevronLeft size={18} /> Prev
           </button>
           <div className="flex items-center gap-2">
@@ -135,7 +137,7 @@ const Projects = () => {
               <button key={i} onClick={() => goTo(i)} className={`rounded-full transition-all duration-300 ${i === startIndex ? 'w-8 h-3 bg-black' : 'w-3 h-3 bg-gray-300 hover:bg-gray-500'}`} />
             ))}
           </div>
-          <button onClick={next} className="flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-black text-sm font-semibold shadow-[0px_5px_0px_0px_rgba(0,0,0,1)] hover:shadow-[0px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[3px] transition-all duration-200">
+          <button onClick={next} className="section-nav-button">
             Next <ChevronRight size={18} />
           </button>
         </div>

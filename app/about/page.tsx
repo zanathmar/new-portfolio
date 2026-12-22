@@ -103,7 +103,7 @@ export default function AboutPage() {
                   alt="Izzan"
                   width={500}
                   height={600}
-                  className="w-full h-auto aspect-[5/6] object-cover grayscale"
+                  className="w-full h-auto aspect-[5/6] object-cover"
                   priority
                 />
               </div>
@@ -142,9 +142,9 @@ export default function AboutPage() {
                   alt={photo.alt}
                   width={300}
                   height={375}
-                  className="w-full h-auto aspect-[4/5] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+                  className="w-full h-auto aspect-[4/5] object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <p className="font-jakarta text-white text-[9px] tablet:text-[11px]">{photo.caption}</p>
                 </div>
               </div>
@@ -195,9 +195,9 @@ export default function AboutPage() {
                   alt={photo.alt}
                   width={400}
                   height={500}
-                  className="w-full h-auto aspect-[4/5] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+                  className="w-full h-auto aspect-[4/5] object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-black/80 px-2 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/80 px-2 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <p className="font-jakarta text-white text-[9px] tablet:text-[11px]">{photo.caption}</p>
                 </div>
               </div>
@@ -224,7 +224,7 @@ export default function AboutPage() {
                     alt={item.title}
                     width={400}
                     height={280}
-                    className="w-full h-auto aspect-[3/2] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+                    className="w-full h-auto aspect-[3/2] object-cover"
                   />
                 </div>
                 <div className="p-5">

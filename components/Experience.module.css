@@ -1,0 +1,148 @@
+.section {
+  background: #f5f5f5;
+  color: white;
+}
+
+.layout {
+  --pin: 108px;
+  display: grid;
+  align-items: start;
+  justify-content: center;
+  grid-template-columns: minmax(0, 42rem);
+  gap: 2.5rem;
+  padding: max(8rem, var(--pin)) 1rem 6rem;
+  background: radial-gradient(rgb(255 255 255 / 20%) 1px, transparent 1px) 0 0 / 24px 24px, #090909;
+  border-radius: 3rem;
+}
+
+.heading {
+  font-size: clamp(2rem, 10.5vw, 4rem);
+  line-height: 1.05;
+  font-weight: 300;
+  letter-spacing: -0.038em;
+}
+
+.controls {
+  display: none;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+.stack {
+  --strip-height: 44px;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 2rem;
+}
+
+.card {
+  --gutter: clamp(1.125rem, 3vw, 2.5rem);
+  background: white;
+  color: black;
+  border: 2px solid black;
+  border-radius: 1.5rem;
+  transform-origin: center top;
+  box-shadow: 0 5px 0 white, 0 7px 0 black;
+}
+
+.stacking .card {
+  position: sticky;
+  top: calc(var(--pin) + var(--index) * var(--reveal));
+  --depth: max(0, var(--progress, 0) - var(--index));
+  transform: scale(calc(1 - var(--depth) * 0.022));
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-height: var(--strip-height);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid #ccc;
+  font-size: clamp(0.6875rem, 3vw, 0.875rem);
+  font-weight: 600;
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.625rem var(--gutter);
+}
+
+.logo {
+  flex: none;
+  width: clamp(3rem, 5vw, 4rem);
+  padding: 0.1875rem;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border: 1px solid #dedede;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  background: white;
+}
+
+.role {
+  margin: 1.375rem 0 0.75rem;
+  font-size: clamp(1.875rem, 3.25vw, 2.875rem);
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem clamp(0.75rem, 2vw, 1.75rem);
+  margin-top: auto;
+  padding-top: 1.5rem;
+  font-size: clamp(0.75rem, 2vw, 0.875rem);
+  font-weight: 600;
+}
+
+.facts span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.facts svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+@media (min-width: 640px) {
+  .layout {
+    --pin: 156px;
+    border-radius: 4.375rem;
+    padding-inline: 5%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, min(36vw, 30rem)) minmax(0, 44rem);
+    gap: min(5vw, 5rem);
+    padding-bottom: 10rem;
+  }
+
+  .heading {
+    font-size: min(6.25vw, 5.25rem);
+  }
+
+  .stacking .intro {
+    position: sticky;
+    top: max(var(--pin), 32vh);
+  }
+
+  .stacking .controls {
+    display: flex;
+  }
+
+  .stack {
+    gap: 3rem;
+  }
+}

@@ -179,6 +179,7 @@ const Contact = () => {
                 Message
               </label>
               <textarea
+                data-lenis-prevent
                 id="message"
                 name="message"
                 value={formData.message}
@@ -242,10 +243,10 @@ const Contact = () => {
               <div
                 role="status"
                 aria-live="polite"
-                className={`p-4 rounded-xl border-2 text-sm font-semibold transition-all ${
+                className={`p-4 rounded-xl border-2 text-sm font-semibold border-black shadow-[0_3px_0_black] ${
                   status.type === 'success'
-                    ? 'bg-green-50 text-green-900 border-green-700 shadow-[0px_3px_0px_0px_rgba(21,128,61,1)]'
-                    : 'bg-red-50 text-red-900 border-red-700 shadow-[0px_3px_0px_0px_rgba(185,28,28,1)]'
+                    ? 'bg-black text-white'
+                    : 'bg-white text-black'
                 }`}
               >
                 {status.message}
@@ -291,7 +292,7 @@ const Contact = () => {
               >
                 {copied ? (
                   <>
-                    <Check size={16} className="text-green-400" />
+                    <Check size={16} />
                     <span>Copied!</span>
                   </>
                 ) : (

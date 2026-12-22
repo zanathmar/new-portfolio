@@ -1,5 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
+import SmoothScroll from '../components/SmoothScroll';
 import TransitionProvider from '../components/transition/TransitionProvider';
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" data-scroll-behavior="smooth" className="motion-safe:scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -30,6 +31,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <SmoothScroll />
         <TransitionProvider>
           {children}
         </TransitionProvider>
