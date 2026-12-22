@@ -8,7 +8,7 @@ const title = 'Zanathmar | Software Developer';
 const description = 'Explore Izzan’s software projects, internships and volunteer work teaching web development in Jakarta, Indonesia.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://zanathmar.space'),
+  metadataBase: new URL('https://www.zanathmar.space'),
   title,
   description,
   openGraph: { title, description, siteName: 'Zanathmar', type: 'website' },
