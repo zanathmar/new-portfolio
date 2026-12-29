@@ -2,7 +2,6 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import FooterQuote from './FooterQuote';
 import HalftoneFooter from './HalftoneFooter';
 
 const Arrow = () => (
@@ -101,10 +100,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
-          <h2 className="text-sm font-bold text-black">Words I build by</h2>
-          <FooterQuote />
-        </div>
+        
       </div>
       <div className="mt-10"></div>
     </div>
