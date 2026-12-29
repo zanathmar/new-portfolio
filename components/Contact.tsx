@@ -1,8 +1,51 @@
 'use client';
 
-import { useState, ChangeEvent, FormEvent } from 'react';
+import { useRef, useState, ChangeEvent, FormEvent } from 'react';
+import { useGSAP } from '@gsap/react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import { Copy, Check, Mail } from 'lucide-react';
 import { sendContactEmail } from '../app/actions/contact';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+
+function LetsTalk() {
+  const phrase = useRef<HTMLSpanElement>(null);
+
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const words = phrase.current!.querySelectorAll('[data-word]');
+      const split = SplitText.create(words, { type: 'chars', tag: 'span' });
+      const box = words[1].parentElement!;
+      // Keep the full phrase in the layout while the caret moves between letters.
+      gsap.set([...split.chars, box], { opacity: 0 });
+      const typing = gsap.timeline({
+        scrollTrigger: { trigger: phrase.current, start: 'top 90%', toggleActions: 'play none none reset' },
+      });
+      split.chars.forEach((char, i) => {
+        if (char === words[1].firstElementChild) {
+          typing.set(box, { opacity: 1 }, '+=0.12');
+        }
+        typing.set(char, { opacity: 1, boxShadow: '2px 0 currentColor' }, i === 0 ? 0.05 : '>')
+          .set(char, { boxShadow: 'none' }, i === split.chars.length - 1 ? '+=0.35' : '+=0.1');
+      });
+      return () => split.revert();
+    });
+    return () => media.revert();
+  }, { scope: phrase });
+
+  return (
+    <span ref={phrase} className="inline-block whitespace-nowrap">
+      <span data-word>Let&apos;s</span>{' '}
+      <span className="inline-block border-4 border-black px-3 py-1 bg-white relative">
+        <span data-word>talk</span>
+        <span className="absolute inset-0 border-4 border-black translate-x-2 translate-y-2 bg-white -z-10" />
+      </span>
+    </span>
+  );
+}
 
 interface ContactFormData {
   name: string;
@@ -107,7 +150,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="flex bg-[#f5f5f5] flex-col gap-12 px-4 py-10 md:px-6 md:flex-row md:items-start lg:px-24 lg:py-16"
+      className="flex scroll-mt-20 sm:scroll-mt-28 bg-[#f5f5f5] flex-col gap-12 px-4 py-10 md:px-6 md:flex-row md:items-start lg:px-24 lg:py-16"
     >
       <div className="flex flex-col-reverse md:flex-row items-start justify-between gap-12 w-full">
         {/* Form Column */}
@@ -263,12 +306,7 @@ const Contact = () => {
         {/* Right Info Column */}
         <div className="w-full desktop:w-1/2 desktop:pl-12">
           <h2 className="text-4xl md:text-5xl desktop:text-6xl font-bold mb-6 leading-tight">
-            Let&apos;s{' '}
-            <span className="inline-block border-4 border-black px-3 py-1 bg-white relative">
-              talk
-              <span className="absolute inset-0 border-4 border-black translate-x-2 translate-y-2 bg-white -z-10"></span>
-            </span>{' '}
-            for Something special
+            <LetsTalk /> for Something special
           </h2>
           <p className="text-lg text-gray-600 mb-8 leading-relaxed">
             I seek to push the limits of creativity to create high-engaging,

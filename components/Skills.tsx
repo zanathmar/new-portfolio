@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import CircularGallery from './CircularGallery';
+import ScrollReveal from './ScrollReveal';
 
 export interface SkillItem {
   image: string;
@@ -90,6 +91,7 @@ const Skills = () => {
       aria-label="Skills"
       className="
         min-h-0
+        scroll-mt-10 sm:scroll-mt-24
         sm:min-h-screen
         bg-black
         rounded-t-[50px]
@@ -110,7 +112,7 @@ const Skills = () => {
         lg:px-8
       "
     >
-      <div className="text-center mb-6 sm:mb-16 max-w-2xl">
+      <ScrollReveal className="text-center mb-6 sm:mb-16 max-w-2xl">
         <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white mb-3 tracking-tight">
           Skills
         </h2>
@@ -120,9 +122,13 @@ const Skills = () => {
         <p className="text-gray-400 text-sm sm:text-base lg:text-lg font-light px-4">
           Focused expertise in modern tools & frameworks
         </p>
-      </div>
+      </ScrollReveal>
 
-      <div
+      <ul className="sr-only">
+        {skills.map((skill) => <li key={skill.text}>{skill.text} — {skill.description}</li>)}
+      </ul>
+      <ScrollReveal
+        variant="items"
         className="
           relative
           w-full
@@ -132,20 +138,19 @@ const Skills = () => {
           lg:h-[600px]
         "
       >
-        <ul className="sr-only">
-          {skills.map((skill) => <li key={skill.text}>{skill.text} — {skill.description}</li>)}
-        </ul>
-        {config && (
-          <CircularGallery
-            items={skills}
-            bend={config.bend}
-            textColor="#f4f4f4"
-            fontUrl="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-            scrollSpeed={config.scrollSpeed}
-            scrollEase={config.scrollEase}
-          />
-        )}
-      </div>
+        <div className="h-full">
+          {config && (
+            <CircularGallery
+              items={skills}
+              bend={config.bend}
+              textColor="#f4f4f4"
+              fontUrl="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+              scrollSpeed={config.scrollSpeed}
+              scrollEase={config.scrollEase}
+            />
+          )}
+        </div>
+      </ScrollReveal>
     </section>
   );
 };

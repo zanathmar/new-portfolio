@@ -68,7 +68,7 @@ const Projects = () => {
   const [direction, setDirection] = useState<'left' | 'right' | null>(null);
   const n = projects.length;
 
-  const desktopCards = [0, 1, 2].map((offset) => {
+  const cards = [0, 1, 2].map((offset) => {
     const idx = (startIndex + offset) % n;
     return { project: projects[idx], originalIndex: idx };
   });
@@ -117,18 +117,14 @@ const Projects = () => {
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">A collection of my recent work showcasing modern web development practices</p>
         </ScrollReveal>
 
-        <div className="hidden tablet:grid tablet:grid-cols-3 gap-6" style={slideStyle}>
-          {desktopCards.map(({ project, originalIndex }) => (
-            <Tilt key={`${originalIndex}-${startIndex}`} max={5} scale={1.015}>
-              <ProjectCard project={project} index={originalIndex} />
-            </Tilt>
-          ))}
-        </div>
-
-        <div className="tablet:hidden" style={slideStyle}>
-          <Tilt max={5} scale={1.015}>
-            <ProjectCard project={projects[startIndex]} index={startIndex} />
-          </Tilt>
+        <div style={slideStyle}>
+          <ScrollReveal variant="items" className="grid tablet:grid-cols-3 gap-6">
+            {cards.map(({ project, originalIndex }, slot) => (
+              <Tilt key={slot} className={slot ? 'hidden tablet:block' : ''} max={5} scale={1.015}>
+                <ProjectCard project={project} index={originalIndex} />
+              </Tilt>
+            ))}
+          </ScrollReveal>
         </div>
 
         <div className="mt-12 flex justify-center" role="group" aria-label="Choose project">

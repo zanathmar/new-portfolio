@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { ArrowUpRight, Github } from 'lucide-react';
+import ContributionSnake from './ContributionSnake';
 import styles from './GitHubActivity.module.css';
 
 type Day = { date: string; count: number; level: number };
@@ -46,6 +47,8 @@ export default function GitHubActivity() {
   const weeks = Math.ceil(days.length / 7);
   const current = selected === null ? undefined : days[selected];
   const total = days.reduce((sum, day) => sum + day.count, 0);
+  const canAnimate = days.filter(day => day.count > 0).length > 1;
+  const inspecting = Boolean(current);
 
   function navigate(event: KeyboardEvent<HTMLDivElement>) {
     const index = selected ?? last;
@@ -79,6 +82,7 @@ export default function GitHubActivity() {
           </div>
           <div
             className={styles.calendar}
+            data-still={inspecting || undefined}
             role="slider"
             tabIndex={0}
             aria-label={`${contributions(total)} over the last ${weeks} weeks. Explore daily activity`}
@@ -100,6 +104,7 @@ export default function GitHubActivity() {
                 onClick={() => setSelected(index)}
               />
             ))}
+            {canAnimate && <ContributionSnake days={days} inspecting={inspecting} />}
           </div>
           <div className="mt-3 flex items-center justify-between text-xs text-gray-600">
             {current ? describe(current) : contributions(total)}

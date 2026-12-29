@@ -8,19 +8,38 @@ import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-export default function ScrollReveal({ children, className }: { children: ReactNode; className?: string }) {
+interface ScrollRevealProps {
+  children: ReactNode;
+  className?: string;
+  variant?: 'words' | 'items';
+}
+
+export default function ScrollReveal({ children, className, variant = 'words' }: ScrollRevealProps) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const group = root.current!;
+      const scrollTrigger = { trigger: group, start: 'top 98%', end: 'top 65%', scrub: true };
+      if (variant === 'items') {
+        gsap.from(group.children, {
+          scrollTrigger,
+          y: 36,
+          opacity: 0,
+          stagger: 0.12,
+          duration: 0.65,
+          ease: 'power2.out',
+        });
+        return;
+      }
+
       // Split each heading and paragraph separately to preserve their accessible names.
-      const text = SplitText.create(Array.from(group.children), { type: 'words', tag: 'span' });
+      const text = SplitText.create(group.querySelectorAll('h2, h3, p'), { type: 'words', tag: 'span' });
 
       gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: group, start: 'top 98%', end: 'top 65%', scrub: true },
+        scrollTrigger,
       })
         .from(group, { rotation: 3, transformOrigin: 'left center', duration: 0.8 })
         .from(text.words, {
