@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
-import { ChevronDown, ChevronUp, Clock, GraduationCap, Users } from 'lucide-react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Clock, GraduationCap, Users } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 import styles from './Experience.module.css';
 
 interface Entry {
@@ -96,7 +98,6 @@ const formatIndex = (value: number) => String(value).padStart(2, '0');
 
 export default function Experience() {
   const stack = useRef<HTMLOListElement>(null);
-  const stride = useRef(0);
   const [active, setActive] = useState(0);
   const [today, setToday] = useState('');
 
@@ -107,13 +108,14 @@ export default function Experience() {
     const count = list.childElementCount;
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
     let pin = 0;
+    let stride = 0;
     let lastProgress = -1;
 
     function update() {
-      if (!stride.current) return;
+      if (!stride) return;
 
       const offset = pin - list.getBoundingClientRect().top;
-      const progress = Math.max(0, Math.min(count - 1, offset / stride.current));
+      const progress = Math.max(0, Math.min(count - 1, offset / stride));
       if (progress === lastProgress) return;
       if (Math.round(progress) !== Math.round(lastProgress)) {
         setActive(Math.round(progress));
@@ -135,79 +137,58 @@ export default function Experience() {
       lastProgress = -1;
 
       if (!enabled) {
-        stride.current = 0;
+        stride = 0;
         return;
       }
 
       // Leave the entire date strip visible, or just a slim edge on short screens.
       const reveal = step < strip ? Math.min(step, 14) : strip;
       list.style.setProperty('--reveal', `${reveal}px`);
-      stride.current = row - reveal;
+      stride = row - reveal;
       update();
     }
 
     const observer = new ResizeObserver(measure);
     observer.observe(list);
+    // Measure reveals at each card's natural position, even when resizing mid-stack.
+    const unpin = () => list.parentElement!.classList.remove(styles.stacking);
+    ScrollTrigger.addEventListener('refreshInit', unpin);
+    ScrollTrigger.addEventListener('refresh', measure);
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', measure);
     motion.addEventListener('change', measure);
     measure();
     return () => {
       observer.disconnect();
+      ScrollTrigger.removeEventListener('refreshInit', unpin);
+      ScrollTrigger.removeEventListener('refresh', measure);
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', measure);
       motion.removeEventListener('change', measure);
     };
   }, []);
 
-  function goTo(index: number) {
-    const list = stack.current!;
-    const pin = parseFloat(getComputedStyle(list).getPropertyValue('--pin'));
-    window.scrollTo({
-      top: window.scrollY + list.getBoundingClientRect().top - pin + stride.current * index,
-      behavior: 'smooth',
-    });
-  }
-
   return (
     <section id="experiences" aria-labelledby="experience-title" className={styles.section}>
       <div className={styles.layout}>
         <div className={styles.intro}>
-          <h2 id="experience-title" className={styles.heading}>
-            My <span className="font-extrabold lg:block">Experience</span>
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-neutral-300 sm:text-lg">
-            Internships and volunteer teaching
-          </p>
-          <div className={styles.controls}>
-            <button
-              type="button"
-              className="section-nav-button bg-black"
-              onClick={() => goTo(active - 1)}
-              disabled={active === 0}
-              aria-label="Previous experience"
-            >
-              <ChevronUp size={18} aria-hidden="true" /> Prev
-            </button>
-            <div className="flex items-center gap-2 font-mono text-sm" aria-hidden="true">
-              {formatIndex(active + 1)}
-              <div className="h-0.5 w-10 bg-neutral-700 xl:w-20">
-                <div
-                  className="h-full origin-left bg-white transition-transform duration-300"
-                  style={{ transform: `scaleX(${(active + 1) / entries.length})` }}
-                />
-              </div>
-              <span className="text-neutral-400">{formatIndex(entries.length)}</span>
+          <ScrollReveal>
+            <h2 id="experience-title" className={styles.heading}>
+              My <span className="font-extrabold lg:block">Experience</span>
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-neutral-300 sm:text-lg">
+              Internships and volunteer teaching
+            </p>
+          </ScrollReveal>
+          <div className={styles.progress} aria-hidden="true">
+            {formatIndex(active + 1)}
+            <div className="h-0.5 flex-1 bg-neutral-700">
+              <div
+                className="h-full origin-left bg-white transition-transform duration-300"
+                style={{ transform: `scaleX(${(active + 1) / entries.length})` }}
+              />
             </div>
-            <button
-              type="button"
-              className="section-nav-button bg-black"
-              onClick={() => goTo(active + 1)}
-              disabled={active === entries.length - 1}
-              aria-label="Next experience"
-            >
-              Next <ChevronDown size={18} aria-hidden="true" />
-            </button>
+            <span className="text-neutral-400">{formatIndex(entries.length)}</span>
           </div>
         </div>
 
@@ -233,8 +214,10 @@ export default function Experience() {
                       </span>
                     )}
                   </div>
-                  <h3 className={styles.role}>{entry.title}</h3>
-                  <p className="max-w-lg text-pretty text-sm leading-relaxed text-neutral-600 sm:text-base">{entry.description}</p>
+                  <ScrollReveal>
+                    <h3 className={styles.role}>{entry.title}</h3>
+                    <p className="max-w-lg text-pretty text-sm leading-relaxed text-neutral-600 sm:text-base">{entry.description}</p>
+                  </ScrollReveal>
                   <div className={styles.facts}>
                     <span><Clock />{entry.duration}</span>
                     {entry.students && <span><Users />{entry.students} students</span>}

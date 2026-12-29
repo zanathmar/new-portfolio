@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import GitHubActivity from './GitHubActivity';
 import HalftoneFooter from './HalftoneFooter';
 
 const Arrow = () => (
@@ -31,7 +32,7 @@ const companyLinks: NavLink[] = [
 ];
 
 const socialLinks: NavLink[] = [
-  { label: 'GitHub', href: 'https://github.com/' },
+  { label: 'GitHub', href: 'https://github.com/zanathmar' },
   { label: 'LinkedIn', href: 'https://linkedin.com/' },
   { label: 'Instagram', href: 'https://instagram.com/' },
   { label: 'Threads', href: 'https://threads.com/@zanathmar' },
@@ -49,7 +50,7 @@ const Footer = () => {
   return (
     <footer className="font-jakarta relative overflow-hidden bg-[#f5f5f5] text-black">
     <div className="relative z-10 mx-auto max-w-6xl px-3 pt-14 sm:px-4">
-      <div className="grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-8">
+      <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.4fr_0.78fr_0.75fr_1.8fr] md:gap-5 lg:gap-8">
         <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
           <a href={homeHref('#home')} className="text-2xl font-bold tracking-tight">
             Zanathmar
@@ -100,7 +101,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        
+        <GitHubActivity />
       </div>
       <div className="mt-10"></div>
     </div>

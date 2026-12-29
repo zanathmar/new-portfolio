@@ -22,11 +22,13 @@
   letter-spacing: -0.038em;
 }
 
-.controls {
+.progress {
   display: none;
-  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  gap: 1rem;
   align-items: center;
-  margin-top: 2.5rem;
+  max-width: 18rem;
+  margin-top: 2rem;
+  font: 0.875rem ui-monospace, monospace;
 }
 
 .stack {
@@ -138,7 +140,7 @@
     top: max(var(--pin), 32vh);
   }
 
-  .stacking .controls {
+  .stacking .progress {
     display: flex;
   }
 

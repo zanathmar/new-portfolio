@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Github } from 'lucide-react';
+import { Github } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 import Tilt from './Tilt';
 
 export interface ProjectItem {
@@ -72,22 +73,19 @@ const Projects = () => {
     return { project: projects[idx], originalIndex: idx };
   });
 
-  const navigate = (newIndex: number, dir: 'left' | 'right') => {
+  const goTo = (index: number) => {
+    if (!visible || index === startIndex) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setStartIndex(((newIndex % n) + n) % n);
+      setStartIndex(index);
       return;
     }
-    setDirection(dir);
+    setDirection(index > startIndex ? 'left' : 'right');
     setVisible(false);
     setTimeout(() => {
-      setStartIndex(((newIndex % n) + n) % n);
+      setStartIndex(index);
       setVisible(true);
     }, 300);
   };
-
-  const prev = () => navigate(startIndex - 1, 'right');
-  const next = () => navigate(startIndex + 1, 'left');
-  const goTo = (i: number) => navigate(i, i > startIndex ? 'left' : 'right');
 
   const slideStyle: React.CSSProperties = {
     transition: 'opacity 0.3s ease, transform 0.3s ease',
@@ -97,6 +95,7 @@ const Projects = () => {
 
   return (
     <section id="projects" className="min-h-screen
+        scroll-mt-12 sm:scroll-mt-24
         overflow-x-clip
         bg-[#f4f4f4]
         rounded-t-[50px]
@@ -110,13 +109,13 @@ const Projects = () => {
         sm:px-6
         lg:px-8 ">
       <div className="w-full max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <ScrollReveal className="text-center mb-16">
           <h2 className="text-5xl desktop:text-7xl font-light tracking-tight mb-6">
             Featured{' '}
-            <span className="font-black bg-black bg-clip-text text-transparent">Projects</span>
+            <span className="font-black text-black">Projects</span>
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">A collection of my recent work showcasing modern web development practices</p>
-        </div>
+        </ScrollReveal>
 
         <div className="hidden tablet:grid tablet:grid-cols-3 gap-6" style={slideStyle}>
           {desktopCards.map(({ project, originalIndex }) => (
@@ -132,27 +131,19 @@ const Projects = () => {
           </Tilt>
         </div>
 
-        <div className="flex items-center justify-center gap-1 sm:gap-5 mt-12">
-          <button onClick={prev} className="section-nav-button">
-            <ChevronLeft size={18} /> Prev
-          </button>
-          <div className="flex items-center">
-            {projects.map((project, i) => (
-              <button
-                key={project.title}
-                type="button"
-                aria-label={`Show ${project.title}`}
-                aria-current={i === startIndex ? 'true' : undefined}
-                onClick={() => goTo(i)}
-                className="grid h-8 min-w-6 place-items-center rounded-full"
-              >
-                <span className={`h-3 rounded-full transition-all duration-300 ${i === startIndex ? 'w-8 bg-black' : 'w-3 bg-gray-500'}`} />
-              </button>
-            ))}
-          </div>
-          <button onClick={next} className="section-nav-button">
-            Next <ChevronRight size={18} />
-          </button>
+        <div className="mt-12 flex justify-center" role="group" aria-label="Choose project">
+          {projects.map((project, i) => (
+            <button
+              key={project.title}
+              type="button"
+              aria-label={`Show ${project.title}`}
+              aria-current={i === startIndex ? 'true' : undefined}
+              onClick={() => goTo(i)}
+              className="grid h-11 w-11 place-items-center rounded-full"
+            >
+              <span className={`h-3 rounded-full transition-all duration-300 ${i === startIndex ? 'w-8 bg-black' : 'w-3 bg-gray-500'}`} />
+            </button>
+          ))}
         </div>
       </div>
     </section>
