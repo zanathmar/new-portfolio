@@ -1,12 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --paper: theme('colors.white');
+  }
+
   body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    @apply bg-black font-jakarta;
   }
 
   img {
@@ -31,21 +33,15 @@
   }
 }
 
+@layer components {
+  .travel-subtitle {
+    @apply block font-brier text-[1.08em] font-normal not-italic leading-[.97] tracking-[-.06em] text-paper-muted;
+  }
+}
+
 /* Lenis sets the scroll position directly on each animation frame. */
 html.lenis-scrolling {
   scroll-behavior: auto;
-}
-
-body {
-  background-color: #000;
-}
-
-.hover-card {
-  @apply hover:shadow-[-8px_8px_0_0_rgb(0,0,0)] hover:translate-x-2 hover:-translate-y-2 transition duration-300 ease-in-out;
-}
-
-.stroke-text {
-  text-shadow: 1.5px 1.5px 0 #000, -1.5px 1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px -1.5px 0 #000;
 }
 
 @keyframes fly-1 {
@@ -78,21 +74,6 @@ body {
 }
 .btn-send:active {
   transform: scale(0.95);
-}
-
-.skip-link {
-  position: fixed;
-  top: 1rem;
-  left: 1rem;
-  z-index: 10000;
-  background: black;
-  color: white;
-  padding: 0.75rem 1rem;
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

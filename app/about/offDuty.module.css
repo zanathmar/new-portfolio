@@ -1,0 +1,164 @@
+.stage {
+  container-type: inline-size;
+}
+
+.strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6vw;
+  padding: 6vw;
+  font-size: clamp(16px, 1.5vw, 24px);
+}
+
+.strip > div {
+  position: relative;
+  align-self: center;
+}
+
+.strip h2 { font-size: 4.2em; }
+.strip h3 { font-size: 2.3em; }
+
+@keyframes cycle {
+  0%, 25%, 100% { opacity: 0; transform: scale(.9); }
+  3%, 22% { opacity: 1; transform: scale(1); }
+}
+
+.strip figcaption,
+.title p {
+  font-size: max(10px, .6em);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.strip figcaption {
+  margin-bottom: .8em;
+}
+
+.photo {
+  aspect-ratio: 1.1;
+}
+
+.photo img {
+  filter: none;
+}
+
+.sport img { object-position: 73% center; }
+.movies img { object-position: center 55%; }
+
+.strip p {
+  margin-top: .9em;
+  text-wrap: pretty;
+}
+
+.strip > div > p {
+  font: 400 1.1em/1.04 'Brier', 'Times New Roman', serif;
+  color: #45463d;
+  max-width: 28ch;
+}
+
+/* The strip has a natural vertical layout until motion is enabled. */
+.section[data-motion] {
+  height: calc(100svh + var(--travel, 0px));
+}
+
+.section[data-motion] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+}
+
+.section[data-motion] .strip {
+  flex: none;
+  width: max-content;
+  will-change: transform;
+}
+
+.section[data-motion] .icons svg {
+  animation: cycle 4.8s infinite;
+}
+
+@media (aspect-ratio > 1/1) {
+  .section:not([data-motion]) .food {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    grid-auto-flow: column;
+    column-gap: 6vw;
+  }
+
+  .section[data-motion] .strip {
+    grid-template-columns: 38cqw 77cqw 35cqw 62.9cqw 27.25cqw;
+    gap: 0;
+    padding: 0 6.8cqw 0 26.6cqw;
+    height: min(56.11cqw, 100svh);
+    font-size: min(1.5cqw, 2.7svh);
+  }
+
+  .section[data-motion] .strip > div { align-self: stretch; }
+  .section[data-motion] .strip > div > * {
+    position: absolute;
+    margin: 0;
+  }
+
+  .section[data-motion] .strip figure > figcaption {
+    position: absolute;
+    bottom: 100%;
+    margin-bottom: min(1cqw, 1.8svh);
+  }
+
+  .section[data-motion] .photo { height: 100%; }
+  .section[data-motion] .icons { top: 7.8%; }
+  .section[data-motion] h2 { top: 14.8%; font-size: 2.8em; }
+  .section[data-motion] h3 { font-size: 1.7em; }
+  .section[data-motion] .strip > div > p { font-size: 1em; line-height: .97; }
+  .section[data-motion] .strip figcaption,
+  .section[data-motion] .title p { font-size: clamp(8px, .63cqw, 1.35svh); }
+
+  .section[data-motion] .intro figure { top: 38.5%; width: 20.5cqw; height: 41%; }
+  .section[data-motion] .intro p { top: 83%; width: 20.5cqw; }
+
+  .section[data-motion] .sport .title { top: 8.6%; }
+  .section[data-motion] .sport figure { top: 9.8%; left: 27.5cqw; width: 36.9cqw; height: 59.6%; }
+  .section[data-motion] .sport .note { top: 81%; left: 27.5cqw; width: 26cqw; }
+
+  .section[data-motion] .friends figure { top: 25%; width: 20cqw; height: 39%; }
+  .section[data-motion] .friends p { top: 67%; width: 20cqw; }
+
+  .section[data-motion] .movies .title { top: 34.3%; }
+  .section[data-motion] .movies figure { top: 36.25%; left: 17.2cqw; width: 36.9cqw; height: 59.6%; }
+  .section[data-motion] .movies .note { top: 8.6%; left: 17.2cqw; width: 17cqw; }
+
+  .section[data-motion] .food figure:first-of-type { top: 9.8%; width: 13.35cqw; height: 23.8%; }
+  .section[data-motion] .food p:first-of-type { top: 36%; width: 16cqw; }
+  .section[data-motion] .food figure:last-of-type { top: 56.4%; left: 8.1cqw; width: 19.15cqw; height: 31%; }
+  .section[data-motion] .food p:last-of-type { top: 89.5%; left: 8.1cqw; width: 19.15cqw; }
+}
+
+@media (aspect-ratio <= 1/1) {
+  .strip {
+    grid-template-columns: 1fr;
+    padding: 12vw 7vw;
+    gap: 14vw;
+    font-size: min(4.8vw, 2.5svh);
+  }
+
+  .section[data-motion] .strip {
+    grid-template-columns: repeat(5, 86cqw);
+    padding: 0 7cqw 0 14.5cqw;
+  }
+
+  .strip h2 { font-size: 3.3em; }
+  .strip h3 { font-size: 2.5em; }
+  .photo { aspect-ratio: auto; height: min(84vw, 45svh); }
+  .intro figure, .friends figure { width: min(72vw, 36svh); }
+  .friends { justify-self: center; }
+  .friends p { width: min(72vw, 36svh); }
+  .food figure, .food p { width: min(58vw, 31svh); }
+  .food .photo { height: min(53vw, 27svh); }
+  .food figure:last-of-type, .food p:last-of-type { margin-left: auto; }
+}

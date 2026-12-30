@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import CircularGallery from './CircularGallery';
 import ScrollReveal from './ScrollReveal';
 
-export interface SkillItem {
+interface SkillItem {
   image: string;
   text: string;
   description: string;
@@ -76,7 +76,7 @@ const Skills = () => {
   useEffect(() => {
     const update = () => {
       const next = getBreakpoint();
-      setBreakpoint((prev) => (prev === next ? prev : next));
+      setBreakpoint(next);
     };
     update();
     window.addEventListener('resize', update);
@@ -89,28 +89,9 @@ const Skills = () => {
     <section
       id="skills"
       aria-label="Skills"
-      className="
-        min-h-0
-        scroll-mt-10 sm:scroll-mt-24
-        sm:min-h-screen
-        bg-black
-        rounded-t-[50px]
-        sm:rounded-t-[70px]
-        -mt-[50px]
-        sm:-mt-[70px]
-        relative
-        z-10
-        flex
-        flex-col
-        items-center
-        justify-center
-        px-0
-        pt-20
-        pb-10
-        sm:py-16
-        sm:px-6
-        lg:px-8
-      "
+      className="relative z-10 -mt-[50px] flex min-h-0 scroll-mt-10 flex-col items-center justify-center
+        rounded-t-[50px] bg-black px-0 pb-10 pt-20 sm:-mt-[70px] sm:min-h-screen sm:scroll-mt-24
+        sm:rounded-t-[70px] sm:px-6 sm:py-16 lg:px-8"
     >
       <ScrollReveal className="text-center mb-6 sm:mb-16 max-w-2xl">
         <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white mb-3 tracking-tight">
@@ -129,21 +110,13 @@ const Skills = () => {
       </ul>
       <ScrollReveal
         variant="items"
-        className="
-          relative
-          w-full
-          max-w-[1200px]
-          h-[340px]
-          sm:h-[480px]
-          lg:h-[600px]
-        "
+        className="relative h-[340px] w-full max-w-[1200px] sm:h-[480px] lg:h-[600px]"
       >
         <div className="h-full">
           {config && (
             <CircularGallery
               items={skills}
               bend={config.bend}
-              textColor="#f4f4f4"
               fontUrl="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
               scrollSpeed={config.scrollSpeed}
               scrollEase={config.scrollEase}

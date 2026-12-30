@@ -111,9 +111,9 @@ export default function ContributionSnake({ days, inspecting }: Props) {
   }, [days, inspecting]);
 
   return (
-    <svg ref={svg} className={styles.snake} aria-hidden="true"
+    <svg ref={svg} className={`${styles.snake} pointer-events-none absolute inset-0 size-full motion-reduce:hidden`} aria-hidden="true"
       viewBox={`0 0 ${Math.ceil(days.length / 7) * cell} ${7 * cell}`}>
-      <circle r="9" fill="black" stroke="white" strokeWidth="1.2" />
+      <circle r="9" fill="black" stroke="var(--paper)" strokeWidth="1.2" />
       {['#161616', '#333', '#555', '#777', '#999'].map((color, index) => (
         <circle key={color} r={7.8 - index * 0.85} fill={color} />
       ))}

@@ -73,7 +73,7 @@ export default function GitHubActivity() {
       </h2>
       {days.length ? (
         <>
-          <div className={styles.months} aria-hidden="true" style={{ gridTemplateColumns: `repeat(${weeks}, 1fr)` }}>
+          <div className="mb-1.5 mt-4 grid text-[.75rem] text-gray-600" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${weeks}, 1fr)` }}>
             {days.map(({ date }, i) => {
               const start = new Date(date);
               if (i % 7 || start.getUTCDate() > 7 || i / 7 > weeks - 3) return null;
@@ -81,7 +81,7 @@ export default function GitHubActivity() {
             })}
           </div>
           <div
-            className={styles.calendar}
+            className={`${styles.calendar} relative grid cursor-crosshair grid-flow-col auto-cols-[1fr] grid-rows-[repeat(7,1fr)]`}
             data-still={inspecting || undefined}
             role="slider"
             tabIndex={0}
@@ -98,6 +98,7 @@ export default function GitHubActivity() {
             {days.map((day, index) => (
               <span
                 key={day.date}
+                className="grid aspect-square place-items-center"
                 data-level={day.level}
                 data-selected={selected === index || undefined}
                 onPointerEnter={() => setSelected(index)}
@@ -109,7 +110,7 @@ export default function GitHubActivity() {
           <div className="mt-3 flex items-center justify-between text-xs text-gray-600">
             {current ? describe(current) : contributions(total)}
             {!current && (
-              <span className={styles.legend} aria-hidden="true">
+              <span className={`${styles.legend} flex items-center gap-1`} aria-hidden="true">
                 Less {[0, 1, 2, 3, 4].map(level => <span key={level} data-level={level} />)} More
               </span>
             )}

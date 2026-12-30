@@ -169,18 +169,22 @@ export default function Experience() {
   }, []);
 
   return (
-    <section id="experiences" aria-labelledby="experience-title" className={styles.section}>
-      <div className={styles.layout}>
+    <section id="experiences" aria-labelledby="experience-title" className="bg-white text-white">
+      <div className={`${styles.layout} grid justify-center rounded-[3rem] px-4 pb-24 sm:rounded-[4.375rem] sm:px-[5%] lg:pb-40`}>
         <div className={styles.intro}>
           <ScrollReveal>
-            <h2 id="experience-title" className={styles.heading}>
+            <h2
+              id="experience-title"
+              className="text-[clamp(2rem,10.5vw,4rem)] font-light leading-[1.05] tracking-[-.038em]
+                lg:text-[min(6.25vw,5.25rem)]"
+            >
               My <span className="font-extrabold lg:block">Experience</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-neutral-300 sm:text-lg">
               Internships and volunteer teaching
             </p>
           </ScrollReveal>
-          <div className={styles.progress} aria-hidden="true">
+          <div className={`${styles.progress} mt-8 hidden max-w-72 items-center gap-4`} aria-hidden="true">
             {formatIndex(active + 1)}
             <div className="h-0.5 flex-1 bg-neutral-700">
               <div
@@ -192,33 +196,55 @@ export default function Experience() {
           </div>
         </div>
 
-        <ol className={styles.stack} ref={stack}>
+        <ol className={`${styles.stack} grid auto-rows-fr gap-8 lg:gap-12`} ref={stack}>
           {entries.map((entry, index) => (
-            <li key={entry.org} className={styles.card} style={{ '--index': index } as CSSProperties}>
+            <li
+              key={entry.org}
+              className={`${styles.card} origin-top rounded-3xl border-2 border-black bg-white text-black`}
+              style={{ '--index': index } as CSSProperties}
+            >
               <article className="flex h-full flex-col">
-                <div className={styles.strip}>
+                <div
+                  className="flex min-h-[var(--strip-height)] items-center justify-between gap-1 border-b
+                    border-b-[#ccc] px-[var(--gutter)] text-[clamp(.6875rem,3vw,.875rem)] font-semibold"
+                >
                   <span className="flex items-center gap-3">
                     <span className="font-mono text-neutral-500" aria-hidden="true">{formatIndex(index + 1)}</span>
                     {entry.type}
                   </span>
                   <span>{entry.period}</span>
                 </div>
-                <div className={styles.details}>
+                <div className="flex flex-1 flex-col px-[var(--gutter)] py-[1.625rem]">
                   <div className="flex items-center gap-3 sm:gap-4">
-                    <Image src={entry.image} width={64} height={64} alt="" className={styles.logo} />
+                    <Image
+                      src={entry.image} width={64} height={64} alt=""
+                      className="aspect-square w-[clamp(3rem,5vw,4rem)] flex-none overflow-hidden rounded-[.875rem] border
+                        border-[#dedede] bg-white p-[.1875rem] object-contain"
+                    />
                     <p className="font-bold leading-snug sm:text-lg">{entry.org}</p>
                     {today >= entry.start && today <= entry.end && (
-                      <span className="ml-auto inline-flex items-center gap-2 rounded-full bg-black px-3 py-1.5 text-xs font-semibold text-white">
+                      <span
+                        className="ml-auto inline-flex items-center gap-2 rounded-full bg-black px-3 py-1.5 text-xs
+                          font-semibold text-white"
+                      >
                         <span className="h-2 w-2 rounded-full bg-white" />
                         Current
                       </span>
                     )}
                   </div>
                   <ScrollReveal>
-                    <h3 className={styles.role}>{entry.title}</h3>
+                    <h3
+                      className="mb-3 mt-[1.375rem] text-balance text-[clamp(1.875rem,3.25vw,2.875rem)] font-extrabold
+                        leading-[1.06] tracking-[-.03em]"
+                    >
+                      {entry.title}
+                    </h3>
                     <p className="max-w-lg text-pretty text-sm leading-relaxed text-neutral-600 sm:text-base">{entry.description}</p>
                   </ScrollReveal>
-                  <div className={styles.facts}>
+                  <div
+                    className={`${styles.facts} mt-auto flex flex-wrap gap-x-[clamp(.75rem,2vw,1.75rem)] gap-y-3 pt-6
+                      text-[clamp(.75rem,2vw,.875rem)] font-semibold`}
+                  >
                     <span><Clock />{entry.duration}</span>
                     {entry.students && <span><Users />{entry.students} students</span>}
                     {entry.classes && <span><GraduationCap />{entry.classes} {entry.classes === 1 ? 'class' : 'classes'}</span>}

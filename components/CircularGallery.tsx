@@ -1,5 +1,7 @@
 'use client';
 
+import { paper } from '../app/palette';
+
 import {
   Camera,
   Mesh,
@@ -265,7 +267,7 @@ class Media {
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillStyle = this.textColor || '#ffffff';
+    ctx.fillStyle = this.textColor || paper;
     ctx.font = '600 52px "Plus Jakarta Sans", Arial, sans-serif';
     ctx.fillText(this.text, canvasWidth / 2, cardHeight + 50);
 
@@ -405,7 +407,7 @@ class App {
 
   constructor(
     container: HTMLDivElement,
-    { items, bend = 2, textColor = '#ffffff', scrollSpeed = 1.5, scrollEase = 0.04 }: AppOptions = {}
+    { items, bend = 2, textColor = paper, scrollSpeed = 1.5, scrollEase = 0.04 }: AppOptions = {}
   ) {
     this.container = container;
     this.scrollSpeed = scrollSpeed;
@@ -467,7 +469,7 @@ class App {
     });
   }
 
-  createMedias(items?: GalleryItem[], bend = 2, textColor = '#ffffff') {
+  createMedias(items?: GalleryItem[], bend = 2, textColor = paper) {
     const defaultItems: GalleryItem[] = [
       { image: 'https://picsum.photos/seed/1/800/600', text: 'Bridge' },
       { image: 'https://picsum.photos/seed/2/800/600', text: 'Desk Setup' },
@@ -725,7 +727,7 @@ export interface CircularGalleryProps {
 export default function CircularGallery({
   items,
   bend = 2,
-  textColor = '#ffffff',
+  textColor = paper,
   fontUrl,
   scrollSpeed = 1.5,
   scrollEase = 0.04
@@ -771,7 +773,7 @@ export default function CircularGallery({
 
   return (
     <div
-      className="circular-gallery"
+      className="circular-gallery relative size-full touch-pan-y select-none overflow-hidden -outline-offset-4"
       ref={containerRef}
       tabIndex={0}
       role="region"

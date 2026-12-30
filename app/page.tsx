@@ -23,7 +23,7 @@ export default function Home() {
           transition: 'opacity 0.5s ease 0.1s',
         }}
       >
-        <a className="skip-link" href="#main">Skip to content</a>
+        <a className="fixed left-4 top-4 z-[10000] -translate-y-[200%] bg-black px-4 py-3 text-white focus:transform-none" href="#main">Skip to content</a>
         <Header />
         <main id="main" tabIndex={-1}>
           <Hero />

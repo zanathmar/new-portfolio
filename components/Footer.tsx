@@ -48,7 +48,7 @@ const Footer = () => {
     href.startsWith('#') && pathname !== '/' ? `/${href}` : href;
 
   return (
-    <footer className="font-jakarta relative overflow-hidden bg-[#f5f5f5] text-black">
+    <footer className="font-jakarta relative overflow-hidden bg-white text-black">
     <div className="relative z-10 mx-auto max-w-6xl px-3 pt-14 sm:px-4">
       <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.4fr_0.78fr_0.75fr_1.8fr] md:gap-5 lg:gap-8">
         <div className="col-span-2 flex flex-col gap-3 md:col-span-1">

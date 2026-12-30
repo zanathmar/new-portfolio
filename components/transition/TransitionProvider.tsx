@@ -73,7 +73,7 @@ const TransitionProvider = ({ children }: { children: React.ReactNode }) => {
       {children}
       <div
         aria-hidden="true"
-        className={`fixed inset-0 z-[9998] bg-primary-white border-t-4 border-primary-black flex items-center justify-center transition-transform ease-in-out ${translateClass} ${
+        className={`fixed inset-0 z-[9998] bg-white border-t-4 border-black flex items-center justify-center transition-transform ease-in-out ${translateClass} ${
           phase === 'idle' ? 'pointer-events-none' : 'pointer-events-auto'
         }`}
         style={{
@@ -82,7 +82,7 @@ const TransitionProvider = ({ children }: { children: React.ReactNode }) => {
           backgroundSize: '24px 24px',
         }}
       >
-        <p className="font-jakarta font-extrabold text-primary-black text-2xl tablet:text-4xl tracking-widest uppercase">
+        <p className="font-jakarta font-extrabold text-black text-2xl tablet:text-4xl tracking-widest uppercase">
           Zanathmar
         </p>
       </div>

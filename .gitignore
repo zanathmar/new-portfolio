@@ -6,3 +6,5 @@ node_modules/
 *.tsbuildinfo
 AGENTS.md
 CLAUDE.md
+# Full-resolution local backups of optimized portfolio images
+/.original-photos/

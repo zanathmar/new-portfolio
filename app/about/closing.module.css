@@ -1,0 +1,77 @@
+.home {
+  -webkit-user-drag: none;
+}
+
+.home svg {
+  width: max(28px, 2.45vw);
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.home:hover svg {
+  opacity: .72;
+}
+
+.copy h2 {
+  font-size: min(8.2vw, 13svh);
+  word-spacing: .045em;
+}
+
+.copy em {
+  font: 400 1.05em/.8 'Times New Roman', serif;
+  letter-spacing: -.055em;
+  color: #c1c1b9;
+}
+
+.copy .countries {
+  font-family: 'Brier', 'Brier Regular', 'Times New Roman', serif;
+}
+
+.model {
+  width: min(42vw, 56svh, 640px);
+  filter: drop-shadow(0 12px 12px #0005);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .copy h2 {
+    font-size: 12.2vw;
+  }
+
+  .model {
+    width: min(56vw, 48svh);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home[data-in-flight],
+  .copy [data-pending] {
+    visibility: hidden;
+  }
+
+  .closing[data-cursor] {
+    cursor: none;
+  }
+
+  .closing[data-motion] {
+    height: 210svh;
+  }
+
+  .closing[data-motion] .stage {
+    position: sticky;
+    top: 0;
+    padding: 0;
+    height: 100svh;
+  }
+
+  .closing[data-motion] .copy {
+    position: relative;
+    transform: translateY(var(--shift, 0));
+  }
+
+  .closing[data-motion] .signature {
+    position: absolute;
+    opacity: var(--ink, 1);
+    width: 100%;
+    bottom: 100%;
+  }
+}

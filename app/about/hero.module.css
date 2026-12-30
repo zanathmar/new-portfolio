@@ -1,0 +1,17 @@
+.off {
+  background-image: url('./off.svg');
+}
+
+.screen {
+  mask: url('./screen.svg') center / 100% 100% no-repeat;
+}
+
+.location::after {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: .48em;
+  margin-left: .3em;
+  vertical-align: .17em;
+  background: linear-gradient(#ff302a 50%, var(--paper) 50%);
+}

@@ -1,0 +1,130 @@
+.track {
+  --width: min(100vw, 178svh);
+  --start: 30.5%;
+  --pan: 38.3%;
+}
+
+.collage {
+  container-type: inline-size;
+  aspect-ratio: 720 / 404;
+  width: min(91%, 162svh);
+  margin-right: 5.5%;
+}
+
+.track[data-motion] {
+  height: calc(100svh + var(--width) * .66);
+}
+
+.track[data-motion] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+.track[data-motion] .collage {
+  width: var(--width);
+  margin: 0;
+  transform: translate3d(calc(var(--start) - var(--progress, 0) * var(--pan)), 0, 0);
+}
+
+.note {
+  top: 8.6%;
+  left: 34.2%;
+  width: 16%;
+  font-size: 1.56cqw;
+}
+
+.note svg {
+  width: 3.9cqw;
+  margin-top: 1cqw;
+}
+
+.collage figcaption {
+  bottom: calc(100% + 1cqw);
+  font-size: max(9px, .63cqw);
+}
+
+.collage img {
+  filter: none;
+}
+
+.minime2 {
+  top: 9.8%;
+  width: 15.2%;
+  height: 33.5%;
+}
+
+.minime4 {
+  top: 58%;
+  left: 8.1%;
+  width: 16.5%;
+  height: 29.4%;
+}
+
+.minime1 {
+  top: 36.25%;
+  left: 34.2%;
+  width: 36.85%;
+  height: 59.6%;
+}
+
+.minime3 {
+  top: 9.8%;
+  left: 79.9%;
+  width: 12.4%;
+  height: 21%;
+}
+
+.minime5 {
+  top: 52.4%;
+  left: 88.75%;
+  width: 17.9%;
+  height: 28.8%;
+}
+
+.minime3 img,
+.minime5 img {
+  object-position: center bottom;
+}
+
+.minime1 img:not(:hover),
+.minime2 img:not(:hover) {
+  filter: grayscale(1);
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .track {
+    --width: min(100vw, 75svh);
+    --start: 5%;
+    --pan: 48.5%;
+  }
+
+  .collage {
+    aspect-ratio: 3 / 4;
+    width: 65%;
+    margin-right: 27%;
+  }
+
+  .collage figcaption {
+    bottom: calc(100% + 2cqw);
+    font-size: max(8px, 2cqw);
+  }
+
+  .note {
+    top: 8%;
+    left: 46%;
+    width: 45%;
+    font-size: 4.5cqw;
+  }
+
+  .note svg {
+    width: 12cqw;
+    margin-top: 3cqw;
+  }
+
+  .minime2 { top: 8%; width: 33%; height: 31%; }
+  .minime4 { top: 54%; left: 5%; width: 35%; height: 29%; }
+  .minime1 { top: 36%; left: 46%; width: 61%; height: 47%; }
+  .minime3 { top: 8%; left: 102%; width: 31%; height: 23%; }
+  .minime5 { top: 55%; left: 112%; width: 29%; height: 32%; }
+}

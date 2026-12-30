@@ -6,7 +6,7 @@ import { Github } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import Tilt from './Tilt';
 
-export interface ProjectItem {
+interface ProjectItem {
   title: string;
   description: string;
   image: string;
@@ -15,10 +15,34 @@ export interface ProjectItem {
 }
 
 const projects: ProjectItem[] = [
-  { title: "Escape Website", description: "Built a full-stack Islamic podcast and event platform (Next.js, Supabase, Tailwind CSS, TypeScript)", image: "/assets/images/project5.png", github: "https://github.com/akmallfhn/escape", tech: ["Next.js", "Tailwind CSS", "Supabase"] },
-  { title: "Expense Tracker App", description: "A modern expense tracker application with user authentication, category management, and real-time analytics.", image: "/assets/images/project2.png", github: "https://github.com/Zanathmar/CuanKu", tech: ["Laravel", "Inertia", "Tailwind CSS", "MySql"] },
-  { title: "E-Library App", description: "A modern e-library application with user authentication, book search, and real-time book management.", image: "/assets/images/project3.png", github: "https://github.com/Zanathmar/e-library-skl", tech: ["Laravel", "Tailwind CSS", "MySql"] },
-  { title: "Payroll App", description: "A modern payroll application with user authentication, employee management, and real-time analytics.", image: "/assets/images/project4.png", github: "https://github.com/Zanathmar/Payroll-app", tech: ["Laravel", "Tailwind CSS", "MySql"] },
+  {
+    title: "Escape Website",
+    description: "Built a full-stack Islamic podcast and event platform (Next.js, Supabase, Tailwind CSS, TypeScript)",
+    image: "/assets/images/project5.png",
+    github: "https://github.com/akmallfhn/escape",
+    tech: ["Next.js", "Tailwind CSS", "Supabase"],
+  },
+  {
+    title: "Expense Tracker App",
+    description: "A modern expense tracker application with user authentication, category management, and real-time analytics.",
+    image: "/assets/images/project2.png",
+    github: "https://github.com/Zanathmar/CuanKu",
+    tech: ["Laravel", "Inertia", "Tailwind CSS", "MySql"],
+  },
+  {
+    title: "E-Library App",
+    description: "A modern e-library application with user authentication, book search, and real-time book management.",
+    image: "/assets/images/project3.png",
+    github: "https://github.com/Zanathmar/e-library-skl",
+    tech: ["Laravel", "Tailwind CSS", "MySql"],
+  },
+  {
+    title: "Payroll App",
+    description: "A modern payroll application with user authentication, employee management, and real-time analytics.",
+    image: "/assets/images/project4.png",
+    github: "https://github.com/Zanathmar/Payroll-app",
+    tech: ["Laravel", "Tailwind CSS", "MySql"],
+  },
 ];
 
 interface ProjectCardProps {
@@ -27,9 +51,9 @@ interface ProjectCardProps {
 }
 
 const ProjectCard = ({ project, index }: ProjectCardProps) => (
-  <div className="flex flex-col rounded-3xl border-2 border-primary-black shadow-[0px_5px_0px_0px_rgba(0,0,0,1)] bg-white desktop:aspect-[4/5]">
+  <div className="flex flex-col rounded-3xl border-2 border-black shadow-[0px_5px_0px_0px_rgba(0,0,0,1)] bg-white desktop:aspect-[4/5]">
     <div className="w-full flex-shrink-0 p-3 pb-0">
-      <div className="relative w-full overflow-hidden rounded-2xl" style={{ aspectRatio: '16/9' }}>
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl">
         <Image
           src={project.image}
           alt={project.title}
@@ -50,7 +74,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => (
       <p className="text-gray-600 text-sm leading-relaxed flex-1 overflow-hidden">{project.description}</p>
       <div className="flex flex-wrap gap-2">
         {project.tech.map((tech) => (
-          <span key={tech} className="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-full hover:bg-black hover:text-white transition-all duration-200">{tech}</span>
+          <span key={tech} className="px-3 py-1 bg-black/5 text-gray-700 text-xs font-medium rounded-full hover:bg-black hover:text-white transition-all duration-200">{tech}</span>
         ))}
       </div>
       <a href={project.github} aria-label={`View source for ${project.title}`} target="_blank" rel="noopener noreferrer"
@@ -94,20 +118,11 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="min-h-screen
-        scroll-mt-12 sm:scroll-mt-24
-        overflow-x-clip
-        bg-[#f4f4f4]
-        rounded-t-[50px]
-        sm:rounded-t-[70px]
-        flex
-        flex-col
-        items-center
-        justify-center
-        px-4
-        py-16
-        sm:px-6
-        lg:px-8 ">
+    <section
+      id="projects"
+      className="flex min-h-screen scroll-mt-12 flex-col items-center justify-center overflow-x-clip
+        rounded-t-[50px] bg-white px-4 py-16 sm:scroll-mt-24 sm:rounded-t-[70px] sm:px-6 lg:px-8"
+    >
       <div className="w-full max-w-7xl mx-auto">
         <ScrollReveal className="text-center mb-16">
           <h2 className="text-5xl desktop:text-7xl font-light tracking-tight mb-6">

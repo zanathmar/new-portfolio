@@ -357,7 +357,7 @@ export default function HalftoneFooter() {
   return (
     <div
       ref={containerRef}
-      className="relative z-0 block -mt-10 overflow-hidden sm:-mt-16 lg:-mt-24"
+      className="relative z-0 block -mt-10 overflow-hidden mix-blend-multiply brightness-[1.041] sm:-mt-16 lg:-mt-24"
       style={{ aspectRatio: `${IMAGE_WIDTH} / ${IMAGE_HEIGHT}` }}
     >
       <picture
