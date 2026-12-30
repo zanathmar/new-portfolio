@@ -33,8 +33,8 @@ const companyLinks: NavLink[] = [
 
 const socialLinks: NavLink[] = [
   { label: 'GitHub', href: 'https://github.com/zanathmar' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/' },
-  { label: 'Instagram', href: 'https://instagram.com/' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/zanathmar' },
+  { label: 'Instagram', href: 'https://instagram.com/zanathmar' },
   { label: 'Threads', href: 'https://threads.com/@zanathmar' },
 ];
 
