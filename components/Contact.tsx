@@ -18,7 +18,7 @@ function LetsTalk() {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const words = phrase.current!.querySelectorAll('[data-word]');
-      const split = SplitText.create(words, { type: 'chars', tag: 'span' });
+      const split = SplitText.create(words, { type: 'chars', tag: 'span', aria: 'none' });
       const box = words[1].parentElement!;
       // Keep the full phrase in the layout while the caret moves between letters.
       gsap.set([...split.chars, box], { opacity: 0 });
@@ -38,7 +38,7 @@ function LetsTalk() {
   }, { scope: phrase });
 
   return (
-    <span ref={phrase} className="inline-block whitespace-nowrap">
+    <span ref={phrase} className="inline-block whitespace-nowrap" aria-hidden="true">
       <span data-word>Let&apos;s</span>{' '}
       <span className="inline-block border-4 border-black px-3 py-1 bg-white relative">
         <span data-word>talk</span>
@@ -59,6 +59,9 @@ interface StatusFeedback {
   type: 'success' | 'error';
   message: string;
 }
+
+const fieldClass =
+  'w-full rounded-xl border-2 border-black bg-white px-4 py-3.5 text-p2 shadow-[0px_3px_0px_0px_rgba(0,0,0,1)] transition-all focus:border-black';
 
 const Contact = () => {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -156,7 +159,7 @@ const Contact = () => {
                 minLength={2}
                 maxLength={100}
                 required
-                className="w-full border-2 border-black rounded-xl px-4 py-3.5 text-p2 bg-white focus:border-black transition-all shadow-[0px_3px_0px_0px_rgba(0,0,0,1)]"
+                className={fieldClass}
               />
             </div>
 
@@ -177,7 +180,7 @@ const Contact = () => {
                 autoComplete="email"
                 maxLength={254}
                 required
-                className="w-full border-2 border-black rounded-xl px-4 py-3.5 text-p2 bg-white focus:border-black transition-all shadow-[0px_3px_0px_0px_rgba(0,0,0,1)]"
+                className={fieldClass}
               />
             </div>
 
@@ -199,7 +202,7 @@ const Contact = () => {
                 minLength={5}
                 maxLength={5000}
                 required
-                className="w-full border-2 border-black rounded-xl px-4 py-3.5 text-p2 bg-white focus:border-black transition-all resize-vertical shadow-[0px_3px_0px_0px_rgba(0,0,0,1)]"
+                className={fieldClass}
               />
             </div>
 
@@ -270,7 +273,7 @@ const Contact = () => {
         {/* Right Info Column */}
         <div className="w-full desktop:w-1/2 desktop:pl-12">
           <h2 className="text-4xl md:text-5xl desktop:text-6xl font-bold mb-6 leading-tight">
-            <LetsTalk /> for Something special
+            <span className="sr-only">Let&apos;s talk</span><LetsTalk /> for Something special
           </h2>
           <p className="text-lg text-gray-600 mb-8 leading-relaxed">
             I seek to push the limits of creativity to create high-engaging,

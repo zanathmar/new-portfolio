@@ -100,7 +100,7 @@ export default function OffDuty() {
   return (
     <section ref={section} className={`${styles.section} bg-white text-[#22241c]`} aria-labelledby="off-duty">
       <div ref={stage} className={styles.stage}>
-        <div ref={strip} className={`${styles.strip} grid`}>
+        <div ref={strip} className={`${styles.strip} grid bg-white`}>
           <div className={styles.intro}>
             <div className={`${styles.icons} relative mb-[.8em] aspect-square w-[2em]`} aria-hidden="true">
               {icons.map((Icon, i) => (

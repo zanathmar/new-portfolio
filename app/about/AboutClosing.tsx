@@ -31,7 +31,7 @@ export default function AboutClosing() {
         </svg>
       </Link>
 
-      <section ref={section} className={`${styles.closing} relative text-white`} aria-labelledby="about-signoff">
+      <section ref={section} data-motion="" className={`${styles.closing} relative text-white`} aria-labelledby="about-signoff">
         <div className={`${styles.stage} grid min-h-svh place-items-center overflow-hidden py-[12svh]`}>
           <div className={`${styles.copy} text-center uppercase`}>
             <div className={`${styles.signature} mb-[5svh] text-[clamp(9px,.68vw,14px)] font-bold tracking-[.035em] text-[#bcbcb6]`}>

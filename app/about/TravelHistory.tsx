@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { useNearViewport } from '../../components/useNearViewport';
 import styles from './travel.module.css';
 
 const photos = [
@@ -13,8 +14,10 @@ const photos = [
   { src: '/assets/images/travel6.jpg', caption: 'Volendam' },
 ];
 
-function PhotoStack({ index }: { index: number }) {
-  return photos.map(({ src }, i) => (
+function PhotoStack({ index, preload }: { index: number; preload: boolean }) {
+  // Keep the cover in the initial HTML without fetching the other five photos.
+  const stack = preload ? photos : photos.slice(0, 1);
+  return stack.map(({ src }, i) => (
     <Image
       key={src}
       src={src}
@@ -23,25 +26,29 @@ function PhotoStack({ index }: { index: number }) {
       className="object-cover"
       sizes="(max-width: 700px) 70vw, 24vw"
       draggable={false}
+      loading={preload ? 'eager' : 'lazy'}
       data-current={i === index}
     />
   ));
 }
 
 function TravelGallery() {
+  const gallery = useRef<HTMLButtonElement>(null);
+  const nearby = useNearViewport(gallery);
   const [index, setIndex] = useState(0);
   const next = () => setIndex(i => (i + 1) % photos.length);
 
   return (
     <button
+      ref={gallery}
       type="button"
       className={`${styles.gallery} relative col-start-1 mt-[4.7vw] aspect-[5/6] w-[23.3vw] self-start
         max-[700px]:row-start-2 max-[700px]:mt-0 max-[700px]:w-[70vw]
         max-[700px]:justify-self-center`}
       onClick={next}
-      aria-label={`Next travel photo. Showing ${photos[index].caption}, ${index + 1} of ${photos.length}`}
+      aria-label={`0${index + 1} / 0${photos.length} → Next travel photo. Showing ${photos[index].caption}`}
     >
-      <PhotoStack index={index} />
+      <PhotoStack index={index} preload={nearby || index > 0} />
       <span
         className={`${styles.counter} absolute bottom-3 right-3 z-[2] bg-[#111112] px-2 py-1 font-teko
           text-[14px] font-semibold leading-[1.2]`}
@@ -55,6 +62,7 @@ function TravelGallery() {
 
 function TravelPreview() {
   const section = useRef<HTMLElement>(null);
+  const nearby = useNearViewport(section);
   const preview = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
 
@@ -205,7 +213,7 @@ function TravelPreview() {
           w-[min(19vw,38svh)] opacity-0`}
         aria-hidden="true"
       >
-        <PhotoStack index={index} />
+        {nearby && <PhotoStack index={index} preload />}
       </div>
     </section>
   );

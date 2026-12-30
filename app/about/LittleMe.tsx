@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
+import { useNearViewport } from '../../components/useNearViewport';
 import Signature from './Signature';
 import styles from './littleMe.module.css';
 
@@ -15,6 +16,7 @@ const photos = [
 
 export default function LittleMe() {
   const track = useRef<HTMLDivElement>(null);
+  const nearby = useNearViewport(track);
   const stage = useRef<HTMLDivElement>(null);
   const collage = useRef<HTMLDivElement>(null);
 
@@ -77,7 +79,7 @@ export default function LittleMe() {
                   className="object-cover"
                   fill
                   sizes={file === 'minime1' ? '(max-aspect-ratio: 4/5) 94vw, 50vw' : '(max-aspect-ratio: 4/5) 38vw, 19vw'}
-                  loading={file === 'minime3' || file === 'minime5' ? 'eager' : 'lazy'}
+                  loading={nearby ? 'eager' : 'lazy'}
                   fetchPriority="low"
                 />
               </figure>

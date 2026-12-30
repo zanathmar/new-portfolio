@@ -34,8 +34,10 @@ export default function ScrollReveal({ children, className, variant = 'words' }:
         return;
       }
 
-      // Split each heading and paragraph separately to preserve their accessible names.
-      const text = SplitText.create(group.querySelectorAll('h2, h3, p'), { type: 'words', tag: 'span' });
+      // Word spans preserve the text and spaces. Paragraphs cannot use aria-label.
+      const text = SplitText.create(group.querySelectorAll('h2, h3, p'), {
+        type: 'words', tag: 'span', aria: 'none',
+      });
 
       gsap.timeline({
         defaults: { ease: 'none' },

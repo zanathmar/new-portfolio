@@ -16,10 +16,16 @@ import { useEffect, useRef } from 'react';
 
 import './CircularGallery.css';
 
-export interface GalleryItem {
+interface GalleryItem {
   image: string;
-  text?: string;
-  description?: string;
+  text: string;
+}
+
+interface GalleryOptions {
+  items: GalleryItem[];
+  bend: number;
+  scrollSpeed: number;
+  scrollEase: number;
 }
 
 interface ScrollState {
@@ -30,48 +36,11 @@ interface ScrollState {
   position?: number;
 }
 
-function debounce<T extends (...args: any[]) => void>(func: T, wait: number): (...args: Parameters<T>) => void {
-  let timeout: ReturnType<typeof setTimeout> | undefined;
-
-  return function (this: any, ...args: Parameters<T>) {
-    if (timeout) clearTimeout(timeout);
-    timeout = setTimeout(() => func.apply(this, args), wait);
-  };
-}
-
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
-async function loadGoogleFont(fontUrl: string): Promise<void> {
-  try {
-    const response = await fetch(fontUrl);
-
-    if (!response.ok) {
-      throw new Error(`Font request failed: ${response.status}`);
-    }
-
-    const css = await response.text();
-    const fontFaces = css.match(/@font-face\s*{[^}]*}/g) || [];
-
-    for (const block of fontFaces) {
-      const familyMatch = block.match(/font-family:\s*['"]?([^;'"]+)['"]?/);
-      const urlMatch = block.match(/url\(\s*['"]?([^'")]+)['"]?\s*\)/);
-
-      if (!familyMatch || !urlMatch) {
-        continue;
-      }
-
-      const family = familyMatch[1].trim();
-      const fontFace = new FontFace(family, `url(${urlMatch[1]})`);
-
-      await fontFace.load();
-      document.fonts.add(fontFace);
-    }
-  } catch (error) {
-    console.warn('CircularGallery: font loading failed.', error);
-  }
-}
+const labelFont = '600 52px "Plus Jakarta Sans", Arial, sans-serif';
 
 interface MediaParams {
   geometry: Plane;
@@ -81,10 +50,9 @@ interface MediaParams {
   length: number;
   scene: Transform;
   screen: { width: number; height: number };
-  text?: string;
+  text: string;
   viewport: { width: number; height: number };
   bend: number;
-  textColor?: string;
 }
 
 class Media {
@@ -98,19 +66,12 @@ class Media {
   text: string;
   viewport: { width: number; height: number };
   bend: number;
-  textColor?: string;
   extra: number;
-  texture!: Texture;
   program!: Program;
   plane!: Mesh;
-  scale!: number;
-  padding!: number;
   width!: number;
   widthTotal!: number;
   x!: number;
-  speed!: number;
-  isBefore!: boolean;
-  isAfter!: boolean;
 
   constructor({
     geometry,
@@ -122,8 +83,7 @@ class Media {
     screen,
     text,
     viewport,
-    bend,
-    textColor
+    bend
   }: MediaParams) {
     this.geometry = geometry;
     this.gl = gl;
@@ -132,10 +92,9 @@ class Media {
     this.length = length;
     this.scene = scene;
     this.screen = screen;
-    this.text = text || '';
+    this.text = text;
     this.viewport = viewport;
     this.bend = bend;
-    this.textColor = textColor;
 
     this.extra = 0;
 
@@ -150,8 +109,6 @@ class Media {
       minFilter: this.gl.LINEAR,
       magFilter: this.gl.LINEAR
     });
-
-    this.texture = texture;
 
     this.program = new Program(this.gl, {
       depthTest: false,
@@ -267,8 +224,8 @@ class Media {
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillStyle = this.textColor || paper;
-    ctx.font = '600 52px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillStyle = paper;
+    ctx.font = labelFont;
     ctx.fillText(this.text, canvasWidth / 2, cardHeight + 50);
 
     texture.image = canvas;
@@ -302,48 +259,34 @@ class Media {
     this.plane.position.x = this.x - scroll.current - this.extra;
 
     const x = this.plane.position.x;
-    const H = this.viewport.width / 2;
+    const halfWidth = this.viewport.width / 2;
 
     if (this.bend === 0) {
       this.plane.position.y = 0;
       this.plane.rotation.z = 0;
     } else {
       const bendAbs = Math.abs(this.bend);
-      const R = (H * H + bendAbs * bendAbs) / (2 * bendAbs);
-      const effectiveX = Math.min(Math.abs(x), H);
-      const inside = Math.max(R * R - effectiveX * effectiveX, 0);
-      const arc = R - Math.sqrt(inside);
+      const radius = (halfWidth * halfWidth + bendAbs * bendAbs) / (2 * bendAbs);
+      const effectiveX = Math.min(Math.abs(x), halfWidth);
+      const inside = Math.max(radius * radius - effectiveX * effectiveX, 0);
+      const arc = radius - Math.sqrt(inside);
 
       if (this.bend > 0) {
         this.plane.position.y = -arc;
-        this.plane.rotation.z = -Math.sign(x) * Math.asin(effectiveX / R);
+        this.plane.rotation.z = -Math.sign(x) * Math.asin(effectiveX / radius);
       } else {
         this.plane.position.y = arc;
-        this.plane.rotation.z = Math.sign(x) * Math.asin(effectiveX / R);
+        this.plane.rotation.z = Math.sign(x) * Math.asin(effectiveX / radius);
       }
     }
 
-    this.speed = scroll.current - scroll.last;
     (this.program.uniforms.uTime as { value: number }).value += 0.04;
-    (this.program.uniforms.uSpeed as { value: number }).value = this.speed;
+    (this.program.uniforms.uSpeed as { value: number }).value = scroll.current - scroll.last;
 
-    const planeOffset = this.plane.scale.x / 2;
-    const viewportOffset = this.viewport.width / 2;
-
-    this.isBefore = this.plane.position.x + planeOffset < -viewportOffset;
-    this.isAfter = this.plane.position.x - planeOffset > viewportOffset;
-
-    if (direction === 'right' && this.isBefore) {
-      this.extra -= this.widthTotal;
-      this.isBefore = false;
-      this.isAfter = false;
-    }
-
-    if (direction === 'left' && this.isAfter) {
-      this.extra += this.widthTotal;
-      this.isBefore = false;
-      this.isAfter = false;
-    }
+    // Wrap only after the entire card has passed the edge of the viewport.
+    const edge = halfWidth + this.plane.scale.x / 2;
+    if (direction === 'right' && x < -edge) this.extra -= this.widthTotal;
+    if (direction === 'left' && x > edge) this.extra += this.widthTotal;
   }
 
   onResize({ screen, viewport }: { screen?: { width: number; height: number }; viewport?: { width: number; height: number } } = {}) {
@@ -355,13 +298,12 @@ class Media {
       this.viewport = viewport;
     }
 
-    this.scale = Math.min(this.screen.height / 1500, this.screen.width / 1800);
+    const scale = Math.min(this.screen.height / 1500, this.screen.width / 1800);
 
-    this.plane.scale.y = (this.viewport.height * (960 * this.scale)) / this.screen.height;
-    this.plane.scale.x = (this.viewport.width * (700 * this.scale)) / this.screen.width;
+    this.plane.scale.y = (this.viewport.height * (960 * scale)) / this.screen.height;
+    this.plane.scale.x = (this.viewport.width * (700 * scale)) / this.screen.width;
 
-    this.padding = 2;
-    this.width = this.plane.scale.x + this.padding;
+    this.width = this.plane.scale.x + 2;
     this.widthTotal = this.width * this.length;
     this.x = this.width * this.index;
   }
@@ -369,29 +311,20 @@ class Media {
 
 const AXIS_LOCK_THRESHOLD = 6;
 
-export interface AppOptions {
-  items?: GalleryItem[];
-  bend?: number;
-  textColor?: string;
-  scrollSpeed?: number;
-  scrollEase?: number;
-}
-
-class App {
+class Gallery {
   container: HTMLDivElement;
   scrollSpeed: number;
   scroll: ScrollState;
   isDown: boolean;
   axis: 'x' | 'y' | null;
   raf: number | null;
-  onCheckDebounce: () => void;
+  snapTimer?: number;
   renderer!: Renderer;
   gl!: Renderer['gl'];
   camera!: Camera;
   scene!: Transform;
   planeGeometry!: Plane;
-  mediasImages!: GalleryItem[];
-  medias!: Media[];
+  cards!: Media[];
   screen!: { width: number; height: number };
   viewport!: { width: number; height: number };
   startX!: number;
@@ -407,7 +340,7 @@ class App {
 
   constructor(
     container: HTMLDivElement,
-    { items, bend = 2, textColor = paper, scrollSpeed = 1.5, scrollEase = 0.04 }: AppOptions = {}
+    { items, bend, scrollSpeed, scrollEase }: GalleryOptions
   ) {
     this.container = container;
     this.scrollSpeed = scrollSpeed;
@@ -423,8 +356,6 @@ class App {
     this.axis = null;
     this.raf = null;
 
-    this.onCheckDebounce = debounce(this.onCheck.bind(this), 200);
-
     this.createRenderer();
     this.createCamera();
     this.createScene();
@@ -432,7 +363,7 @@ class App {
     this.onResize();
 
     this.createGeometry();
-    this.createMedias(items, bend, textColor);
+    this.createCards(items, bend);
 
     this.boundUpdate = this.update.bind(this);
     this.start();
@@ -469,30 +400,21 @@ class App {
     });
   }
 
-  createMedias(items?: GalleryItem[], bend = 2, textColor = paper) {
-    const defaultItems: GalleryItem[] = [
-      { image: 'https://picsum.photos/seed/1/800/600', text: 'Bridge' },
-      { image: 'https://picsum.photos/seed/2/800/600', text: 'Desk Setup' },
-      { image: 'https://picsum.photos/seed/3/800/600', text: 'Waterfall' }
-    ];
-
-    const galleryItems = items && items.length ? items : defaultItems;
-
-    this.mediasImages = galleryItems.concat(galleryItems);
-
-    this.medias = this.mediasImages.map((data, index) => {
+  createCards(items: GalleryItem[], bend: number) {
+    // Two copies maintain the continuous loop as cards wrap.
+    const cards = items.concat(items);
+    this.cards = cards.map((data, index) => {
       return new Media({
         geometry: this.planeGeometry,
         gl: this.gl,
         image: data.image,
         index,
-        length: this.mediasImages.length,
+        length: cards.length,
         scene: this.scene,
         screen: this.screen,
         text: data.text,
         viewport: this.viewport,
-        bend,
-        textColor
+        bend
       });
     });
   }
@@ -529,7 +451,7 @@ class App {
 
       if (this.axis === 'y') {
         this.isDown = false;
-        this.onCheck();
+        this.snapToCard();
         return;
       }
     }
@@ -545,7 +467,7 @@ class App {
     }
 
     this.isDown = false;
-    this.onCheck();
+    this.snapToCard();
   }
 
   onWheel(e: WheelEvent) {
@@ -553,7 +475,7 @@ class App {
     const delta = horizontal ? e.deltaX : e.deltaY || (e as any).wheelDelta || (e as any).detail;
 
     this.scroll.target += (delta > 0 ? this.scrollSpeed : -this.scrollSpeed) * 0.2;
-    this.onCheckDebounce();
+    this.scheduleSnap();
   }
 
   onKeyDown(e: KeyboardEvent) {
@@ -561,19 +483,19 @@ class App {
       case 'ArrowRight':
         e.preventDefault();
         this.scroll.target += this.scrollSpeed * 5;
-        this.onCheckDebounce();
+        this.scheduleSnap();
         break;
 
       case 'ArrowLeft':
         e.preventDefault();
         this.scroll.target -= this.scrollSpeed * 5;
-        this.onCheckDebounce();
+        this.scheduleSnap();
         break;
 
       case 'Home':
         e.preventDefault();
         this.scroll.target = 0;
-        this.onCheckDebounce();
+        this.scheduleSnap();
         break;
 
       default:
@@ -581,12 +503,17 @@ class App {
     }
   }
 
-  onCheck() {
-    if (!this.medias || !this.medias[0]) {
+  scheduleSnap() {
+    window.clearTimeout(this.snapTimer);
+    this.snapTimer = window.setTimeout(() => this.snapToCard(), 200);
+  }
+
+  snapToCard() {
+    if (!this.cards || !this.cards[0]) {
       return;
     }
 
-    const width = this.medias[0].width;
+    const width = this.cards[0].width;
     const itemIndex = Math.round(Math.abs(this.scroll.target) / width);
     const item = width * itemIndex;
 
@@ -615,8 +542,8 @@ class App {
 
     this.viewport = { width, height };
 
-    if (this.medias) {
-      this.medias.forEach(media => {
+    if (this.cards) {
+      this.cards.forEach(media => {
         media.onResize({ screen: this.screen, viewport: this.viewport });
       });
     }
@@ -640,8 +567,8 @@ class App {
 
     const direction = this.scroll.current > this.scroll.last ? 'right' : 'left';
 
-    if (this.medias) {
-      this.medias.forEach(media => {
+    if (this.cards) {
+      this.cards.forEach(media => {
         media.update(this.scroll, direction);
       });
     }
@@ -689,6 +616,7 @@ class App {
 
   destroy() {
     this.stop();
+    window.clearTimeout(this.snapTimer);
 
     this.container.removeEventListener('wheel', this.boundOnWheel);
     this.container.removeEventListener('mousedown', this.boundOnTouchDown);
@@ -715,61 +643,32 @@ class App {
   }
 }
 
-export interface CircularGalleryProps {
-  items?: GalleryItem[];
-  bend?: number;
-  textColor?: string;
-  fontUrl?: string;
-  scrollSpeed?: number;
-  scrollEase?: number;
-}
-
-export default function CircularGallery({
-  items,
-  bend = 2,
-  textColor = paper,
-  fontUrl,
-  scrollSpeed = 1.5,
-  scrollEase = 0.04
-}: CircularGalleryProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+export default function CircularGallery({ items, bend, scrollSpeed, scrollEase }: GalleryOptions) {
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!containerRef.current) {
-      return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    let gallery: Gallery | undefined;
+    let disposed = false;
+
+    async function initialize() {
+      // Use the same font as the page before painting the canvas labels.
+      try {
+        await document.fonts.load(labelFont);
+      } catch {
+        // Canvas uses the fallback family when the web font is unavailable.
+      }
+      if (!disposed) gallery = new Gallery(container, { items, bend, scrollSpeed, scrollEase });
     }
 
-    let app: App | undefined;
-    let mounted = true;
-
-    const initialize = async () => {
-      if (fontUrl) {
-        await loadGoogleFont(fontUrl);
-      }
-
-      if (!mounted || !containerRef.current) {
-        return;
-      }
-
-      app = new App(containerRef.current, {
-        items,
-        bend,
-        textColor,
-        scrollSpeed,
-        scrollEase
-      });
-    };
-
     initialize();
-
     return () => {
-      mounted = false;
-
-      if (app) {
-        app.destroy();
-      }
+      disposed = true;
+      gallery?.destroy();
     };
-  }, [items, bend, textColor, fontUrl, scrollSpeed, scrollEase]);
+  }, [items, bend, scrollSpeed, scrollEase]);
 
   return (
     <div

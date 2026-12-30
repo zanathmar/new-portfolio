@@ -28,16 +28,7 @@ export default async function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" className="motion-safe:scroll-smooth">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="preload" href="/fonts/plus-jakarta-sans-v12.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
         <SmoothScroll />

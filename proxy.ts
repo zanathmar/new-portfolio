@@ -9,10 +9,10 @@ export function proxy(request: NextRequest) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
     "script-src-attr 'none'",
     // React and GSAP update inline styles for the portfolio animations.
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
     "img-src 'self' data: blob: https://cdn.jsdelivr.net",
-    `connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com${dev ? ' ws: wss:' : ''}`,
+    `connect-src 'self'${dev ? ' ws: wss:' : ''}`,
     "object-src 'none'",
     "frame-src 'none'",
     "frame-ancestors 'none'",
@@ -30,5 +30,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/|assets/|opengraph-image|monologo.svg|favicon.ico|\\.well-known/).*)'],
+  matcher: ['/((?!_next/|fonts/|assets/|opengraph-image|monologo.svg|favicon.ico|\\.well-known/).*)'],
 };

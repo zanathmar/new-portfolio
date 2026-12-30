@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUpRight, Github } from 'lucide-react';
+import { useNearViewport } from './useNearViewport';
 import ContributionSnake from './ContributionSnake';
 import styles from './GitHubActivity.module.css';
 
@@ -15,11 +16,14 @@ const contributions = (count: number) => `${count} contribution${count === 1 ? '
 const describe = (day: Day) => `${contributions(day.count)} on ${dayLabel.format(new Date(day.date))}`;
 
 export default function GitHubActivity() {
+  const section = useRef<HTMLElement>(null);
+  const nearby = useNearViewport(section, '1600px 0px');
   const [days, setDays] = useState<Day[]>([]);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
 
   useEffect(() => {
+    if (!nearby) return;
     const controller = new AbortController();
     async function refresh() {
       if (document.hidden) return;
@@ -41,7 +45,7 @@ export default function GitHubActivity() {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', refresh);
     };
-  }, []);
+  }, [nearby]);
 
   const last = days.length - 1;
   const weeks = Math.ceil(days.length / 7);
@@ -63,7 +67,7 @@ export default function GitHubActivity() {
   }
 
   return (
-    <section className="col-span-2 w-full max-w-md md:col-span-1" aria-labelledby="github-activity">
+    <section ref={section} className="col-span-2 w-full max-w-md md:col-span-1" aria-labelledby="github-activity">
       <h2 id="github-activity" className="text-sm font-bold">
         <a href="https://github.com/zanathmar" target="_blank" rel="noopener noreferrer"
           className="flex w-fit items-center gap-2 hover:underline">

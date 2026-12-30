@@ -65,7 +65,7 @@
 
   .closing[data-motion] .copy {
     position: relative;
-    transform: translateY(var(--shift, 0));
+    transform: translateY(var(--shift, 21svh));
   }
 
   .closing[data-motion] .signature {

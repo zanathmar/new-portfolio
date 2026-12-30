@@ -46,6 +46,7 @@ const Hero = () => {
     let frame = 0;
 
     const tick = () => {
+      frame = 0;
       const section = sectionRef.current;
       if (section) {
         const offset = -section.getBoundingClientRect().top;
@@ -57,11 +58,20 @@ const Hero = () => {
           imageRef.current.style.transform = `translateY(${offset * -0.22}px)`;
         }
       }
-      frame = requestAnimationFrame(tick);
     };
 
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -90,7 +100,7 @@ const Hero = () => {
 
         <TransitionLink
           href="/about"
-          aria-label="Go to About page"
+          aria-label="Click me to go to the About page"
           className="relative w-[58vw] max-w-[280px] shrink-0 mx-auto my-5 block transition-transform active:scale-95"
         >
           <div className="border-2 border-black rounded-2xl overflow-hidden shadow-[0px_6px_0px_0px_rgba(0,0,0,1)] bg-white">
@@ -119,7 +129,7 @@ const Hero = () => {
         <div className="absolute left-1/2 top-1/2 w-52 -translate-x-1/2 -translate-y-1/2">
           <TransitionLink
             href="/about"
-            aria-label="Go to About page"
+            aria-label="Click me to go to the About page"
             ref={imageRef}
             className="block will-change-transform"
           >

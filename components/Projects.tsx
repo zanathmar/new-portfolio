@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { Github } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import Tilt from './Tilt';
+import { useNearViewport } from './useNearViewport';
 
 interface ProjectItem {
   title: string;
@@ -48,20 +49,23 @@ const projects: ProjectItem[] = [
 interface ProjectCardProps {
   project: ProjectItem;
   index: number;
+  loadImage: boolean;
 }
 
-const ProjectCard = ({ project, index }: ProjectCardProps) => (
+const ProjectCard = ({ project, index, loadImage }: ProjectCardProps) => (
   <div className="flex flex-col rounded-3xl border-2 border-black shadow-[0px_5px_0px_0px_rgba(0,0,0,1)] bg-white desktop:aspect-[4/5]">
     <div className="w-full flex-shrink-0 p-3 pb-0">
       <div className="relative aspect-video w-full overflow-hidden rounded-2xl">
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          sizes="(min-width: 1344px) 390px, (min-width: 768px) 30vw, 95vw"
-          className="object-cover"
-          onError={(e) => { (e.currentTarget as HTMLElement).style.display = 'none'; }}
-        />
+        {loadImage && (
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(min-width: 1344px) 390px, (min-width: 768px) 30vw, 95vw"
+            className="object-cover"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          />
+        )}
         <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md border border-white/25 rounded-full px-3 py-1">
           <span className="text-white font-mono text-xs font-semibold tracking-widest uppercase">
             Project {String(index + 1).padStart(2, '0')}
@@ -87,6 +91,8 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => (
 );
 
 const Projects = () => {
+  const slider = useRef<HTMLDivElement>(null);
+  const nearby = useNearViewport(slider, '640px 0px');
   const [startIndex, setStartIndex] = useState<number>(0);
   const [visible, setVisible] = useState<boolean>(true);
   const [direction, setDirection] = useState<'left' | 'right' | null>(null);
@@ -132,11 +138,11 @@ const Projects = () => {
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">A collection of my recent work showcasing modern web development practices</p>
         </ScrollReveal>
 
-        <div style={slideStyle}>
+        <div ref={slider} style={slideStyle}>
           <ScrollReveal variant="items" className="grid tablet:grid-cols-3 gap-6">
             {cards.map(({ project, originalIndex }, slot) => (
               <Tilt key={slot} className={slot ? 'hidden tablet:block' : ''} max={5} scale={1.015}>
-                <ProjectCard project={project} index={originalIndex} />
+                <ProjectCard project={project} index={originalIndex} loadImage={nearby} />
               </Tilt>
             ))}
           </ScrollReveal>

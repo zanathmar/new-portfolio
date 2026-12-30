@@ -58,7 +58,8 @@ export function animateClosing(
     const rect = section.getBoundingClientRect();
     const vh = stageHeight;
     const p = (vh - rect.top) / rect.height;
-    if (p > -.4) void prepare();
+    // Compile the shader on approach, before the logo lifts at .365.
+    if (p > .26 || (p > -.4 && window.scrollY > 0)) void prepare();
 
     // p runs from the leading edge entering to the sticky panel releasing.
     const step = Math.floor(smooth(.4, .57, p) * letters.length);

@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import CircularGallery from './CircularGallery';
+import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { useNearViewport } from './useNearViewport';
 import ScrollReveal from './ScrollReveal';
+
+const CircularGallery = dynamic(() => import('./CircularGallery'), { ssr: false });
 
 interface SkillItem {
   image: string;
@@ -71,6 +74,8 @@ const getBreakpoint = (): Breakpoint => {
 };
 
 const Skills = () => {
+  const gallery = useRef<HTMLDivElement>(null);
+  const nearby = useNearViewport(gallery, '150px 0px');
   const [breakpoint, setBreakpoint] = useState<Breakpoint | null>(null);
 
   useEffect(() => {
@@ -112,15 +117,9 @@ const Skills = () => {
         variant="items"
         className="relative h-[340px] w-full max-w-[1200px] sm:h-[480px] lg:h-[600px]"
       >
-        <div className="h-full">
-          {config && (
-            <CircularGallery
-              items={skills}
-              bend={config.bend}
-              fontUrl="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-              scrollSpeed={config.scrollSpeed}
-              scrollEase={config.scrollEase}
-            />
+        <div ref={gallery} className="h-full">
+          {nearby && config && (
+            <CircularGallery items={skills} {...config} />
           )}
         </div>
       </ScrollReveal>
