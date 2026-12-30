@@ -1,5 +1,6 @@
 .travel {
-  clip-path: inset(0);
+  /* Contain the parallax lettering while the fixed photo can cross the edge. */
+  overflow: clip;
 }
 
 .total path + path {
@@ -62,11 +63,15 @@
 }
 
 .preview {
-  transition: opacity 220ms ease;
+  /* A wide ellipse lifts the bottom corners first, with the top edge pinned. */
+  clip-path: ellipse(125% 0% at 50% 0%);
+  transition: clip-path 650ms cubic-bezier(.333, 0, .667, .333), opacity 0s 650ms;
 }
 
 .travel[data-gallery-active] .preview {
+  clip-path: ellipse(125% 110% at 50% 0%);
   opacity: 1;
+  transition: opacity 220ms ease;
   will-change: transform;
 }
 
